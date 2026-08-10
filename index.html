@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vision Double — Church Growth Platform</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+--bg:#F0F3F9;--surf:#fff;--surf2:#F8F9FC;--surf3:#EEF1F7;
+--bdr:#E4E8F0;--bdr2:#D0D7E6;
+--txt:#1A1F2E;--muted:#6B7585;--dim:#A8B2C4;
+--vio:#5B3FC8;--viol:#7C5FE0;--viodim:#EDE9FA;--viol2:#4B32A8;
+--grn:#16A34A;--grnl:#DCFCE7;--grntxt:#166534;
+--amb:#D97706;--ambl:#FEF3C7;--ambtxt:#92400E;
+--red:#DC2626;--redl:#FEE2E2;--redtxt:#991B1B;
+--blu:#0369A1;--blul:#DBEAFE;--blutxt:#1E40AF;
+--tl:#0F766E;--tll:#CCFBF1;--tltxt:#134E4A;
+--sh:0 1px 3px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04);
+}
+html,body{height:100%;background:var(--bg)}
+body{font-family:-apple-system,'Inter',sans-serif;font-size:13px;color:var(--txt)}
+#app{display:flex;height:100vh;overflow:hidden}
+#sidebar{width:228px;min-width:228px;background:var(--surf);border-right:1px solid var(--bdr);display:flex;flex-direction:column;overflow:hidden;box-shadow:1px 0 0 var(--bdr)}
+#main{flex:1;display:flex;flex-direction:column;min-width:0;overflow:hidden}
+.logo{padding:18px 16px 14px;border-bottom:1px solid var(--bdr)}
+.logo-row{display:flex;align-items:center;gap:10px}
+.logo-ic{width:34px;height:34px;background:var(--vio);border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 2px 8px rgba(91,63,200,.3)}
+.logo-nm{font-size:14px;font-weight:600;color:var(--txt)}
+.logo-tg{font-size:10px;color:var(--dim);letter-spacing:.07em;text-transform:uppercase;margin-top:1px}
+.role-sw{padding:10px 12px 8px;border-bottom:1px solid var(--bdr)}
+.role-lbl{font-size:10px;color:var(--dim);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
+.rpills{display:flex;flex-wrap:wrap;gap:4px}
+.rpill{padding:4px 9px;border-radius:6px;font-size:11px;cursor:pointer;border:1px solid var(--bdr);background:var(--surf2);color:var(--muted);font-weight:500;transition:all .15s}
+.rpill.on{background:var(--viodim);border-color:#C4B6F5;color:var(--vio)}
+.nav-wrap{flex:1;overflow-y:auto;padding:6px 0}
+.nav-wrap::-webkit-scrollbar{width:3px}
+.nav-wrap::-webkit-scrollbar-thumb{background:var(--bdr);border-radius:2px}
+.nav-sec{padding:8px 10px 0}
+.nav-lbl{font-size:10px;color:var(--dim);text-transform:uppercase;letter-spacing:.08em;padding:0 6px;margin-bottom:4px}
+.nv{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:8px;cursor:pointer;color:var(--muted);font-size:12.5px;border:none;background:transparent;width:100%;text-align:left;transition:background .15s,color .15s;white-space:nowrap}
+.nv:hover{background:var(--surf2);color:var(--txt)}
+.nv.on{background:var(--viodim);color:var(--vio)}
+.nv i{font-size:16px;flex-shrink:0}
+.nbadge{margin-left:auto;font-size:10px;border-radius:9px;padding:1px 6px;font-weight:500;flex-shrink:0}
+.nb-r{background:var(--redl);color:var(--redtxt)}
+.nb-a{background:var(--ambl);color:var(--ambtxt)}
+.sb-btm{padding:12px 10px 14px;border-top:1px solid var(--bdr)}
+.urow{display:flex;align-items:center;gap:9px;padding:6px 8px}
+.ava{border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:600;color:#fff;flex-shrink:0}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:14px 22px;border-bottom:1px solid var(--bdr);background:var(--surf)}
+.pg-title{font-size:15px;font-weight:600;color:var(--txt)}
+.breadc{font-size:11px;color:var(--muted);margin-top:2px}
+.tb-r{display:flex;align-items:center;gap:8px}
+.btn{display:inline-flex;align-items:center;gap:5px;padding:7px 13px;border-radius:8px;cursor:pointer;font-size:12px;font-weight:500;border:none;transition:all .15s;white-space:nowrap}
+.btn-p{background:var(--vio);color:#fff}.btn-p:hover{background:var(--viol2)}
+.btn-g{background:var(--surf2);color:var(--muted);border:1px solid var(--bdr)}.btn-g:hover{color:var(--txt);background:var(--surf3)}
+.btn-sm{padding:5px 10px;font-size:11px}
+.btn-danger{background:var(--redl);color:var(--redtxt);border:1px solid #FCA5A5}.btn-danger:hover{background:#FEE2E2}
+.ic-btn{width:34px;height:34px;border-radius:8px;background:var(--surf2);border:1px solid var(--bdr);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--muted);position:relative}
+.ic-btn:hover{color:var(--txt)}
+.ndot{position:absolute;top:6px;right:6px;width:6px;height:6px;border-radius:50%;background:var(--red);border:1.5px solid var(--surf)}
+#content{flex:1;overflow-y:auto;padding:20px 22px;background:var(--bg)}
+#content::-webkit-scrollbar{width:4px}
+#content::-webkit-scrollbar-thumb{background:var(--bdr2);border-radius:2px}
+.view{display:none}.view.on{display:block}
+.sg{display:grid;gap:12px;margin-bottom:16px}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sc{background:var(--surf);border:1px solid var(--bdr);border-radius:12px;padding:16px;position:relative;overflow:hidden;box-shadow:var(--sh);transition:box-shadow .2s}
+.sc:hover{box-shadow:0 4px 12px rgba(0,0,0,.08)}
+.sc::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--a,var(--vio));border-radius:12px 12px 0 0}
+.sc-lbl{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin-bottom:7px}
+.sc-val{font-size:26px;font-weight:600;color:var(--txt);line-height:1;margin-bottom:5px}
+.sc-sub{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:3px}
+.sc-ic{position:absolute;top:14px;right:14px;width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:17px}
+.up{color:var(--grn)}.dn{color:var(--red)}
+.card{background:var(--surf);border:1px solid var(--bdr);border-radius:12px;padding:18px;margin-bottom:14px;box-shadow:var(--sh)}
+.card-hdr{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px}
+.card-title{font-size:13px;font-weight:600;color:var(--txt)}
+.card-sub{font-size:11px;color:var(--muted);margin-top:2px}
+.cg2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:14px}
+.cg3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.tbl{width:100%;border-collapse:collapse;table-layout:fixed}
+.tbl th{font-size:10px;color:var(--dim);text-transform:uppercase;letter-spacing:.07em;padding:0 8px 9px 0;text-align:left;border-bottom:1px solid var(--bdr);font-weight:500}
+.tbl td{padding:10px 8px 10px 0;border-bottom:1px solid #F4F6FA;vertical-align:middle;font-size:12px;color:var(--txt)}
+.tbl tr:last-child td{border:none}
+.tbl tr:hover td{background:#FAFBFD}
+.pill{display:inline-flex;align-items:center;gap:3px;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:500}
+.pg{background:var(--grnl);color:var(--grntxt)}.pa{background:var(--ambl);color:var(--ambtxt)}.pr{background:var(--redl);color:var(--redtxt)}.pv{background:var(--viodim);color:#4C1D95}.pb{background:var(--blul);color:var(--blutxt)}
+.alert{display:flex;align-items:flex-start;gap:10px;border-radius:10px;padding:13px;margin-bottom:8px;background:#FFFBF0;border:1px solid #FEF3C7;border-left:3px solid var(--amb)}
+.alert.danger{background:#FFF5F5;border-color:var(--redl);border-left-color:var(--red)}
+.alert.success{background:#F0FDF4;border-color:#BBF7D0;border-left-color:var(--grn)}
+.al-ic{font-size:15px;flex-shrink:0;margin-top:1px}
+.al-txt{font-size:12px;color:var(--txt);line-height:1.5}
+.al-sub{font-size:11px;color:var(--muted);margin-top:3px}
+.al-acts{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.al-btn{font-size:11px;color:var(--vio);background:none;border:1px solid #C4B6F5;border-radius:6px;padding:3px 9px;cursor:pointer;transition:all .15s}
+.al-btn:hover{background:var(--viodim)}
+.funnel-row{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.funnel-lbl{font-size:11px;color:var(--muted);width:82px;flex-shrink:0}
+.funnel-wrap{flex:1;background:var(--surf3);border-radius:4px;height:22px;overflow:hidden}
+.funnel-fill{height:100%;border-radius:4px;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;transition:width .4s}
+.funnel-pct{font-size:10px;font-weight:600;color:rgba(255,255,255,.95)}
+.funnel-n{font-size:11px;color:var(--muted);width:38px;text-align:right;flex-shrink:0}
+.wd{width:14px;height:14px;border-radius:3px;display:inline-block;cursor:help}
+.wp{background:#16A34A}.wa{background:#FCA5A5}.wf{background:#E5E9F0}
+.wdots{display:flex;gap:3px}
+.rank-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #F4F6FA;transition:background .1s}
+.rank-row:last-child{border:none}
+.rank-row:hover{background:#FAFBFD;margin:0 -4px;padding:9px 4px;border-radius:6px}
+.rk-n{width:22px;height:22px;border-radius:50%;background:var(--surf3);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--muted);flex-shrink:0}
+.rk-n.top{background:var(--viodim);color:var(--vio)}
+.prog-wrap{background:var(--surf3);border-radius:3px;height:5px;overflow:hidden;margin-top:5px}
+.prog{height:100%;border-radius:3px;transition:width .4s}
+.cc{background:var(--surf);border:1px solid var(--bdr);border-radius:12px;padding:15px;cursor:pointer;transition:all .2s;box-shadow:var(--sh)}
+.cc:hover{border-color:#C4B6F5;box-shadow:0 4px 12px rgba(91,63,200,.1);transform:translateY(-1px)}
+.cc-nm{font-size:13px;font-weight:600;color:var(--txt);margin-bottom:2px}
+.cc-mt{font-size:11px;color:var(--muted);margin-bottom:10px}
+.cc-stats{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.cs{background:var(--surf2);border-radius:7px;padding:8px 10px;border:1px solid var(--bdr)}
+.cs-v{font-size:16px;font-weight:600;color:var(--txt)}
+.cs-l{font-size:10px;color:var(--muted);margin-top:1px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.fg{display:flex;flex-direction:column;gap:5px}.fg.full{grid-column:1/-1}
+.flbl{font-size:11px;color:var(--muted);font-weight:500}
+.fin{background:var(--surf2);border:1px solid var(--bdr);border-radius:8px;padding:8px 12px;color:var(--txt);font-size:13px;outline:none;width:100%;transition:border .15s,box-shadow .15s;font-family:inherit}
+.fin:focus{border-color:var(--vio);box-shadow:0 0 0 3px rgba(91,63,200,.1);background:var(--surf)}
+.fsel{background:var(--surf2);border:1px solid var(--bdr);border-radius:8px;padding:8px 12px;color:var(--txt);font-size:13px;outline:none;appearance:none;width:100%;cursor:pointer;font-family:inherit}
+.fsel:focus{border-color:var(--vio);box-shadow:0 0 0 3px rgba(91,63,200,.1)}
+.ftog-g{display:flex;gap:5px}
+.ftog{padding:6px 12px;border-radius:7px;cursor:pointer;font-size:11px;border:1px solid var(--bdr);background:var(--surf2);color:var(--muted);font-weight:500;transition:all .15s}
+.ftog.on{background:var(--grnl);border-color:#86EFAC;color:var(--grntxt)}
+.ftog.off{background:var(--redl);border-color:#FCA5A5;color:var(--redtxt)}
+.sec-div{border-top:1px solid var(--bdr);padding-top:13px;grid-column:1/-1;margin-top:4px}
+.sec-hd{font-size:11px;color:var(--vio);font-weight:600;text-transform:uppercase;letter-spacing:.07em;display:flex;align-items:center;gap:6px}
+.srch-bar{display:flex;align-items:center;gap:8px;background:var(--surf2);border:1px solid var(--bdr);border-radius:9px;padding:8px 13px;margin-bottom:13px;transition:border .15s}
+.srch-bar:focus-within{border-color:var(--vio)}
+.srch-bar input{background:none;border:none;outline:none;color:var(--txt);font-size:13px;flex:1;font-family:inherit}
+.srch-bar input::placeholder{color:var(--dim)}
+.ai-wrap{background:var(--surf);border:1px solid var(--bdr);border-radius:12px;padding:18px;margin-bottom:14px}
+.ai-row{display:flex;align-items:center;gap:8px;background:var(--surf2);border:1px solid #C4B6F5;border-radius:9px;padding:9px 13px;margin-bottom:10px;transition:box-shadow .15s}
+.ai-row:focus-within{box-shadow:0 0 0 3px rgba(91,63,200,.1)}
+.ai-row input{flex:1;background:none;border:none;outline:none;color:var(--txt);font-size:13px;font-family:inherit}
+.ai-row input::placeholder{color:var(--dim)}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{padding:4px 10px;border-radius:20px;font-size:11px;cursor:pointer;background:var(--viodim);color:#4C1D95;border:1px solid #C4B6F5;transition:all .15s;font-weight:500}
+.chip:hover{background:#DDD6FE}
+.ai-res{background:var(--surf2);border-radius:9px;padding:13px;border:1px solid var(--bdr);margin-top:10px;display:none}
+.ai-rh{font-size:11px;color:var(--vio);margin-bottom:9px;display:flex;align-items:center;gap:5px;font-weight:500}
+.tab-bar{display:flex;gap:2px;background:var(--surf3);border-radius:9px;padding:3px;margin-bottom:16px;width:fit-content;border:1px solid var(--bdr)}
+.tab{padding:6px 14px;border-radius:7px;cursor:pointer;font-size:12px;font-weight:500;color:var(--muted);border:none;background:transparent;transition:all .15s}
+.tab.on{background:var(--surf);color:var(--vio);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.jrow{display:flex;align-items:stretch;position:relative}
+.jrow::before{content:'';position:absolute;left:42px;top:24px;bottom:-1px;width:1px;background:var(--bdr)}
+.jrow:last-child::before{display:none}
+.jnum{width:44px;flex-shrink:0;padding:10px 0;display:flex;flex-direction:column;align-items:center;gap:3px}
+.jcir{width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:600;z-index:1}
+.jd{background:var(--grn);color:#fff}.ja{background:var(--vio);color:#fff}.jf{background:var(--surf3);color:var(--dim);border:1px solid var(--bdr)}
+.jlbl{font-size:9px;color:var(--dim)}
+.jcont{flex:1;padding:9px 12px;margin-left:4px}
+.jtit{font-size:12px;font-weight:600;color:var(--txt);margin-bottom:6px}
+.jchecks{display:flex;flex-wrap:wrap;gap:5px}
+.jc{display:flex;align-items:center;gap:4px;padding:3px 8px;border-radius:5px;font-size:11px;font-weight:500}
+.jcy{background:var(--grnl);color:var(--grntxt)}.jcn{background:var(--redl);color:var(--redtxt)}.jcp{background:var(--surf3);color:var(--muted)}
+.week-upd{border:1px solid var(--bdr);border-radius:10px;padding:13px;margin-bottom:9px;background:var(--surf);box-shadow:var(--sh)}
+.week-upd-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
+.week-checks{display:flex;gap:14px;flex-wrap:wrap}
+.wchk{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--muted);cursor:pointer}
+.wchk input[type=checkbox]{width:14px;height:14px;accent-color:var(--vio);cursor:pointer}
+.noti-item{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid #F4F6FA;cursor:pointer;transition:background .1s}
+.noti-item:last-child{border:none}
+.noti-item:hover{background:#FAFBFD;margin:0 -4px;padding:10px 4px;border-radius:6px}
+.ndot2{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:4px}
+.ntxt{font-size:12px;color:var(--txt);line-height:1.5}
+.ntime{font-size:10px;color:var(--muted);margin-top:2px}
+.hm{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.hm-c{border-radius:9px;padding:11px;text-align:center;transition:transform .15s,box-shadow .15s}
+.hm-c:hover{transform:scale(1.03);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.hm-v{font-size:15px;font-weight:600}
+.hm-l{font-size:10px;margin-top:2px;font-weight:500}
+.modal-overlay{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.3);align-items:center;justify-content:center;z-index:1000;backdrop-filter:blur(2px)}
+.modal-overlay.show{display:flex}
+.modal-box{background:var(--surf);border-radius:14px;padding:22px;width:400px;max-width:92vw;border:1px solid var(--bdr);box-shadow:0 20px 60px rgba(0,0,0,.15);animation:modalIn .2s ease}
+@keyframes modalIn{from{opacity:0;transform:scale(.96) translateY(8px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.modal-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.modal-title{font-size:14px;font-weight:600;color:var(--txt)}
+.close-btn{width:28px;height:28px;border-radius:7px;border:1px solid var(--bdr);background:var(--surf2);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--muted);font-size:14px;transition:all .15s}
+.close-btn:hover{background:var(--surf3);color:var(--txt)}
+.toast{position:fixed;bottom:24px;right:24px;background:var(--txt);color:#fff;padding:11px 18px;border-radius:10px;font-size:12px;font-weight:500;z-index:2000;display:none;align-items:center;gap:8px;box-shadow:0 4px 20px rgba(0,0,0,.2)}
+.toast.show{display:flex;animation:toastIn .3s ease}
+@keyframes toastIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.empty-state{text-align:center;padding:32px 20px;color:var(--muted)}
+.empty-icon{font-size:36px;margin-bottom:10px;color:var(--dim)}
+.badge-curr{font-size:10px;color:var(--vio);background:var(--viodim);padding:2px 7px;border-radius:4px;margin-left:5px;font-weight:500}
+.progress-anim{animation:fillBar .6s ease forwards}
+@keyframes fillBar{from{width:0}to{width:var(--w)}}
+.sparkline{display:flex;align-items:flex-end;gap:2px;height:32px}
+.sp-bar{background:var(--viodim);border-radius:2px 2px 0 0;min-width:4px;transition:background .15s}
+.sp-bar:hover{background:var(--vio)}
+input[type=textarea].fin,textarea.fin{resize:vertical;min-height:60px}
+</style>
+</head>
+<body>
+
+<h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Vision Double — Church Growth & Assimilation Platform</h1>
+
+<div id="app">
+ <div id="sidebar">
+  <div class="logo">
+   <div class="logo-row">
+    <div class="logo-ic"><i class="ti ti-chart-dots" aria-hidden="true" style="color:#fff;font-size:18px"></i></div>
+    <div><div class="logo-nm">Vision Double</div><div class="logo-tg">Growth Platform</div></div>
+   </div>
+  </div>
+  <div class="role-sw">
+   <div class="role-lbl">Active role</div>
+   <div class="rpills">
+    <button class="rpill on" onclick="setRole('super',this)">Super Admin</button>
+    <button class="rpill" onclick="setRole('group',this)">Group Admin</button>
+    <button class="rpill" onclick="setRole('church',this)">Church Admin</button>
+   </div>
+  </div>
+  <div class="nav-wrap">
+   <div class="nav-sec">
+    <div class="nav-lbl">Overview</div>
+    <button class="nv on" id="nv-dash" onclick="go('dash',this)"><i class="ti ti-layout-dashboard" aria-hidden="true"></i><span>Dashboard</span></button>
+    <button class="nv" id="nv-groups" onclick="go('groups',this)"><i class="ti ti-sitemap" aria-hidden="true"></i><span id="nv-grp-lbl">Groups & Churches</span></button>
+    <button class="nv" id="nv-analytics" onclick="go('analytics',this)"><i class="ti ti-chart-bar" aria-hidden="true"></i><span>Analytics</span></button>
+   </div>
+   <div class="nav-sec" style="margin-top:6px">
+    <div class="nav-lbl">Ministry</div>
+    <button class="nv" id="nv-register" onclick="go('register',this)"><i class="ti ti-user-plus" aria-hidden="true"></i><span>Register first-timer</span></button>
+    <button class="nv" id="nv-members" onclick="go('members',this)"><i class="ti ti-users" aria-hidden="true"></i><span>Members</span><span class="nbadge nb-a" id="badge-members">4</span></button>
+    <button class="nv" id="nv-journey" onclick="go('journey',this)"><i class="ti ti-map-route" aria-hidden="true"></i><span>6-week journey</span></button>
+    <button class="nv" id="nv-weekly" onclick="go('weekly',this)"><i class="ti ti-calendar-check" aria-hidden="true"></i><span>Weekly updates</span><span class="nbadge nb-r" id="badge-weekly">3</span></button>
+   </div>
+   <div class="nav-sec" style="margin-top:6px">
+    <div class="nav-lbl">AI & Reports</div>
+    <button class="nv" id="nv-ai" onclick="go('ai',this)"><i class="ti ti-sparkles" aria-hidden="true"></i><span>AI insights</span><span class="nbadge nb-r" id="badge-ai">2</span></button>
+    <button class="nv" id="nv-search" onclick="go('search',this)"><i class="ti ti-search" aria-hidden="true"></i><span>Semantic search</span></button>
+    <button class="nv" id="nv-reports" onclick="go('reports',this)"><i class="ti ti-file-description" aria-hidden="true"></i><span>Reports</span></button>
+   </div>
+  </div>
+  <div class="sb-btm">
+   <div class="urow">
+    <div class="ava" id="sb-ava" style="width:28px;height:28px;font-size:10px;background:var(--vio)">SA</div>
+    <div><div style="font-size:12px;font-weight:500;color:var(--txt)" id="sb-nm">Super Admin</div><div style="font-size:10px;color:var(--muted)" id="sb-rl">Full access</div></div>
+   </div>
+  </div>
+ </div>
+
+ <div id="main">
+  <div class="topbar">
+   <div>
+    <div class="pg-title" id="pg-title">Global Dashboard</div>
+    <div class="breadc" id="breadc">Super Admin · All Groups</div>
+   </div>
+   <div class="tb-r">
+    <button class="btn btn-g btn-sm" onclick="go('search',document.getElementById('nv-search'))"><i class="ti ti-search" aria-hidden="true"></i> Search</button>
+    <button class="btn btn-p" onclick="go('register',document.getElementById('nv-register'))"><i class="ti ti-plus" aria-hidden="true"></i> New first-timer</button>
+    <div class="ic-btn" role="button" aria-label="Notifications" onclick="go('reports',document.getElementById('nv-reports'))"><i class="ti ti-bell" aria-hidden="true"></i><span class="ndot" id="notif-dot"></span></div>
+   </div>
+  </div>
+
+  <div id="content">
+
+   <!-- DASHBOARD -->
+   <div id="v-dash" class="view on">
+    <div class="sg g4">
+     <div class="sc" style="--a:var(--vio)"><div class="sc-ic" style="background:var(--viodim);color:var(--vio)"><i class="ti ti-users" aria-hidden="true"></i></div><div class="sc-lbl">Total first-timers</div><div class="sc-val" id="d-total">1,284</div><div class="sc-sub up"><i class="ti ti-trending-up" aria-hidden="true"></i>&nbsp;+18% this month</div></div>
+     <div class="sc" style="--a:var(--grn)"><div class="sc-ic" style="background:var(--grnl);color:var(--grn)"><i class="ti ti-heart" aria-hidden="true"></i></div><div class="sc-lbl">Retention rate</div><div class="sc-val" id="d-ret" style="color:var(--grn)">73%</div><div class="sc-sub up"><i class="ti ti-trending-up" aria-hidden="true"></i>&nbsp;+5% vs last quarter</div></div>
+     <div class="sc" style="--a:var(--amb)"><div class="sc-ic" style="background:var(--ambl);color:var(--amb)"><i class="ti ti-alert-triangle" aria-hidden="true"></i></div><div class="sc-lbl">At-risk members</div><div class="sc-val" id="d-risk" style="color:var(--amb)">2</div><div class="sc-sub dn"><i class="ti ti-alert-circle" aria-hidden="true"></i>&nbsp;Needs attention</div></div>
+     <div class="sc" style="--a:var(--blu)"><div class="sc-ic" style="background:var(--blul);color:var(--blu)"><i class="ti ti-school" aria-hidden="true"></i></div><div class="sc-lbl">Foundation enrolled</div><div class="sc-val">892</div><div class="sc-sub up"><i class="ti ti-trending-up" aria-hidden="true"></i>&nbsp;69% enrollment</div></div>
+    </div>
+    <div class="cg2">
+     <div class="card">
+      <div class="card-hdr"><div><div class="card-title">Retention funnel</div><div class="card-sub">6-week assimilation journey</div></div></div>
+      <div class="funnel-row"><div class="funnel-lbl">Registered</div><div class="funnel-wrap"><div class="funnel-fill" style="width:100%;background:var(--vio)"><span class="funnel-pct">100%</span></div></div><div class="funnel-n">1,284</div></div>
+      <div class="funnel-row"><div class="funnel-lbl">Week 1–2</div><div class="funnel-wrap"><div class="funnel-fill" style="width:88%;background:#7C5CC8"><span class="funnel-pct">88%</span></div></div><div class="funnel-n">1,130</div></div>
+      <div class="funnel-row"><div class="funnel-lbl">Week 3–4</div><div class="funnel-wrap"><div class="funnel-fill" style="width:79%;background:#4CAF7D"><span class="funnel-pct">79%</span></div></div><div class="funnel-n">1,015</div></div>
+      <div class="funnel-row"><div class="funnel-lbl">Week 5–6</div><div class="funnel-wrap"><div class="funnel-fill" style="width:73%;background:var(--grn)"><span class="funnel-pct">73%</span></div></div><div class="funnel-n">937</div></div>
+     </div>
+     <div class="card">
+      <div class="card-hdr"><div><div class="card-title">Top churches by retention</div></div></div>
+      <div id="dash-rank-list"></div>
+     </div>
+    </div>
+    <div class="card">
+     <div class="card-hdr">
+      <div><div class="card-title">Monthly trend</div><div class="card-sub">Registered vs retained · Jan–Jun</div></div>
+      <div style="display:flex;gap:12px;font-size:11px;align-items:center">
+       <span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:3px;background:var(--vio);display:inline-block;border-radius:1px"></span><span style="color:var(--muted)">Registered</span></span>
+       <span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:3px;background:var(--grn);display:inline-block;border-radius:1px"></span><span style="color:var(--muted)">Retained</span></span>
+      </div>
+     </div>
+     <div style="position:relative;height:160px"><canvas id="ch-trend" role="img" aria-label="Line chart Jan-Jun registered 180,210,195,240,220,260 retained 130,158,145,182,168,201">Monthly trend data</canvas></div>
+    </div>
+    <div class="card">
+     <div class="card-hdr"><div class="card-title">Live AI alerts</div><button class="btn btn-g btn-sm" onclick="go('ai',document.getElementById('nv-ai'))">View all</button></div>
+     <div id="dash-alert-list"></div>
+    </div>
+   </div>
+
+   <!-- GROUPS & CHURCHES -->
+   <div id="v-groups" class="view">
+    <div class="sg g3" style="margin-bottom:16px">
+     <div class="sc" style="--a:var(--vio)"><div class="sc-lbl">Total groups</div><div class="sc-val" id="grp-count">3</div></div>
+     <div class="sc" style="--a:var(--blu)"><div class="sc-lbl">Total churches</div><div class="sc-val" id="ch-count">9</div></div>
+     <div class="sc" style="--a:var(--grn)"><div class="sc-lbl">Active cells</div><div class="sc-val">86</div></div>
+    </div>
+    <div class="card">
+     <div class="card-hdr"><div class="card-title">Groups</div><button class="btn btn-p btn-sm" onclick="openModal('addgroup','')"><i class="ti ti-plus" aria-hidden="true"></i> Add group</button></div>
+     <div id="group-list"></div>
+    </div>
+    <div class="card" id="church-card-wrap">
+     <div class="card-hdr">
+      <div><div class="card-title">Churches in <span id="sel-grp-nm">Group Alpha</span></div><div class="card-sub" id="sel-grp-sub">3 churches</div></div>
+      <button class="btn btn-p btn-sm" onclick="openModal('addchurch','')"><i class="ti ti-plus" aria-hidden="true"></i> Add church</button>
+     </div>
+     <div class="cg3" id="church-list"></div>
+    </div>
+   </div>
+
+   <!-- ANALYTICS -->
+   <div id="v-analytics" class="view">
+    <div class="tab-bar">
+     <button class="tab on" onclick="setTab(this,'at-kpi')">KPIs</button>
+     <button class="tab" onclick="setTab(this,'at-groups')">Groups</button>
+     <button class="tab" onclick="setTab(this,'at-trend')">Trends</button>
+    </div>
+    <div id="at-kpi">
+     <div class="sg g3" style="margin-bottom:14px">
+      <div class="sc" style="--a:var(--vio)"><div class="sc-lbl">Retention rate</div><div class="sc-val">73%</div><div class="sc-sub"><span style="color:var(--muted)">Target: 70%</span>&nbsp;<span class="up">✓ Met</span></div></div>
+      <div class="sc" style="--a:var(--grn)"><div class="sc-lbl">Conversion rate</div><div class="sc-val">68%</div><div class="sc-sub"><span style="color:var(--muted)">Target: 65%</span>&nbsp;<span class="up">✓ Met</span></div></div>
+      <div class="sc" style="--a:var(--amb)"><div class="sc-lbl">Foundation enrollment</div><div class="sc-val">69%</div><div class="sc-sub"><span style="color:var(--muted)">Target: 75%</span>&nbsp;<span class="dn">✗ Below</span></div></div>
+      <div class="sc" style="--a:var(--blu)"><div class="sc-lbl">Foundation completion</div><div class="sc-val">59%</div><div class="sc-sub"><span style="color:var(--muted)">Target: 70%</span>&nbsp;<span class="dn">✗ Below</span></div></div>
+      <div class="sc" style="--a:var(--red)"><div class="sc-lbl">Cell integration</div><div class="sc-val">52%</div><div class="sc-sub"><span style="color:var(--muted)">Target: 60%</span>&nbsp;<span class="dn">✗ Below</span></div></div>
+      <div class="sc" style="--a:var(--grn)"><div class="sc-lbl">Soul winning</div><div class="sc-val">30%</div><div class="sc-sub"><span style="color:var(--muted)">Target: 40%</span>&nbsp;<span class="dn">✗ Below</span></div></div>
+     </div>
+     <div class="card"><div class="card-hdr"><div class="card-title">KPI radar</div></div><div style="position:relative;height:240px"><canvas id="ch-radar" role="img" aria-label="Radar chart KPIs: Retention 73, Conversion 68, Baptism 41, Foundation 59, Cell 52, Soul winning 30">KPI data</canvas></div></div>
+    </div>
+    <div id="at-groups" style="display:none">
+     <div class="card"><div class="card-hdr"><div class="card-title">Group retention comparison</div></div><div style="position:relative;height:200px"><canvas id="ch-grps" role="img" aria-label="Bar chart group retention Alpha 81 Beta 62 Gamma 71">Group retention</canvas></div></div>
+     <div class="card"><div class="card-hdr"><div class="card-title">Church performance heatmap</div></div><div class="hm" id="heatmap"></div></div>
+    </div>
+    <div id="at-trend" style="display:none">
+     <div class="card"><div class="card-hdr"><div class="card-title">6-month growth trend</div></div><div style="position:relative;height:240px"><canvas id="ch-big-trend" role="img" aria-label="6-month trend chart">Trend data</canvas></div></div>
+    </div>
+   </div>
+
+   <!-- REGISTER -->
+   <div id="v-register" class="view">
+    <div class="card" style="max-width:640px">
+     <div class="card-hdr"><div><div class="card-title">Register new first-timer</div><div class="card-sub">A 6-week journey is created automatically</div></div></div>
+     <div class="form-grid" id="reg-form">
+      <div class="sec-div" style="border-top:none;padding-top:0;margin-top:0"><div class="sec-hd"><i class="ti ti-user" aria-hidden="true"></i>&nbsp;Personal information</div></div>
+      <div class="fg"><label class="flbl">Full name *</label><input class="fin" id="ft-name" placeholder="e.g. Amara Obi" type="text" oninput="this.style.borderColor=''"></div>
+      <div class="fg"><label class="flbl">Phone number</label><input class="fin" placeholder="+234 800 000 0000" type="tel"></div>
+      <div class="fg full"><label class="flbl">Address</label><input class="fin" placeholder="Home address"></div>
+      <div class="sec-div"><div class="sec-hd"><i class="ti ti-building-church" aria-hidden="true"></i>&nbsp;Service assignment</div></div>
+      <div class="fg"><label class="flbl">Group</label><select class="fsel" id="reg-group" onchange="updateRegChurches()"><option value="A">Group Alpha</option><option value="B">Group Beta</option><option value="C">Group Gamma</option></select></div>
+      <div class="fg"><label class="flbl">Church</label><select class="fsel" id="reg-church"><option>Grace Chapel</option><option>New Life Centre</option><option>Cornerstone Church</option></select></div>
+      <div class="fg"><label class="flbl">Service day</label><select class="fsel"><option>Sunday</option><option>Wednesday</option></select></div>
+      <div class="fg"><label class="flbl">Follow-up officer</label><select class="fsel"><option>Bro. Tunde Alao</option><option>Sis. Ngozi Eze</option><option>Bro. Chukwu Ike</option></select></div>
+      <div class="sec-div"><div class="sec-hd"><i class="ti ti-heart" aria-hidden="true"></i>&nbsp;Spiritual status</div></div>
+      <div class="fg"><label class="flbl">Born again?</label><div class="ftog-g"><button class="ftog on" onclick="togBtn(this)">Yes</button><button class="ftog" onclick="togBtn(this)">No</button></div></div>
+      <div class="fg"><label class="flbl">Filled with Holy Ghost?</label><div class="ftog-g"><button class="ftog" onclick="togBtn(this)">Yes</button><button class="ftog off" onclick="togBtn(this)">No</button></div></div>
+      <div class="fg"><label class="flbl">Baptized by immersion?</label><div class="ftog-g"><button class="ftog" onclick="togBtn(this)">Yes</button><button class="ftog off" onclick="togBtn(this)">No</button></div></div>
+      <div class="fg"><label class="flbl">Foundation School today?</label><div class="ftog-g"><button class="ftog on" onclick="togBtn(this)">Yes</button><button class="ftog" onclick="togBtn(this)">No</button></div></div>
+      <div class="sec-div"><div class="sec-hd"><i class="ti ti-users" aria-hidden="true"></i>&nbsp;Cell & prayer</div></div>
+      <div class="fg"><label class="flbl">Assigned cell</label><select class="fsel"><option>Cell Alpha — Surulere</option><option>Cell Beta — Yaba</option><option>Cell Gamma — Ikeja</option></select></div>
+      <div class="fg"><label class="flbl">24hr contact done?</label><div class="ftog-g"><button class="ftog" onclick="togBtn(this)">Yes</button><button class="ftog off" onclick="togBtn(this)">No</button></div></div>
+      <div class="fg full"><label class="flbl">Prayer request notes</label><textarea class="fin" rows="2" placeholder="Document any prayer requests shared..."></textarea></div>
+      <div class="fg full"><button class="btn btn-p" style="width:100%;justify-content:center;padding:11px;font-size:13px" onclick="doRegister()"><i class="ti ti-user-plus" aria-hidden="true"></i>&nbsp;Register &amp; start 6-week journey</button></div>
+     </div>
+     <div id="reg-success" style="display:none;text-align:center;padding:32px 20px">
+      <div style="width:52px;height:52px;background:var(--grnl);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:24px;color:var(--grn)"><i class="ti ti-check" aria-hidden="true"></i></div>
+      <div style="font-size:15px;font-weight:600;color:var(--txt);margin-bottom:6px" id="reg-success-name">First-timer registered!</div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:20px">6-week journey created. Follow-up officer notified.</div>
+      <div style="display:flex;gap:8px;justify-content:center">
+       <button class="btn btn-p" onclick="go('members',document.getElementById('nv-members'))"><i class="ti ti-users" aria-hidden="true"></i>&nbsp;View members</button>
+       <button class="btn btn-g" onclick="resetReg()">Register another</button>
+      </div>
+     </div>
+    </div>
+   </div>
+
+   <!-- MEMBERS -->
+   <div id="v-members" class="view">
+    <div class="card">
+     <div class="card-hdr">
+      <div class="card-title">First-timer tracker</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+       <select class="fsel" style="width:auto;font-size:11px;padding:5px 9px" id="filter-grp" onchange="applyFilters()"><option value="">All groups</option><option value="A">Group Alpha</option><option value="B">Group Beta</option><option value="C">Group Gamma</option></select>
+       <select class="fsel" style="width:auto;font-size:11px;padding:5px 9px" id="filter-risk" onchange="applyFilters()"><option value="">All scores</option><option value="high">High risk (&lt;50)</option><option value="med">Moderate (50–74)</option><option value="good">Good (75+)</option></select>
+       <button class="btn btn-g btn-sm" onclick="showToast('Export started — CSV downloading...')"><i class="ti ti-download" aria-hidden="true"></i>&nbsp;Export</button>
+      </div>
+     </div>
+     <div class="srch-bar"><i class="ti ti-search" aria-hidden="true" style="color:var(--dim);font-size:14px"></i><input type="text" id="member-search" placeholder="Search by name or church..." oninput="applyFilters()"></div>
+     <div style="overflow-x:auto"><table class="tbl"><thead><tr><th style="width:24%">Name</th><th style="width:17%">Church</th><th style="width:10%">Score</th><th style="width:9%">Week</th><th style="width:20%">Progress</th><th style="width:13%">Foundation</th><th style="width:7%"></th></tr></thead><tbody id="member-tbody"></tbody></table></div>
+    </div>
+   </div>
+
+   <!-- JOURNEY -->
+   <div id="v-journey" class="view">
+    <div style="margin-bottom:16px;display:flex;align-items:center;gap:10px">
+     <select class="fsel" style="width:auto;min-width:280px" id="journey-sel" onchange="renderJourney()"></select>
+     <button class="btn btn-g btn-sm" onclick="openModal('testimony',S.members[0])"><i class="ti ti-writing" aria-hidden="true"></i>&nbsp;Add testimony</button>
+     <button class="btn btn-g btn-sm" onclick="openModal('concern',S.members[0])"><i class="ti ti-message-circle" aria-hidden="true"></i>&nbsp;Log concern</button>
+    </div>
+    <div id="journey-card" class="card" style="max-width:580px"></div>
+   </div>
+
+   <!-- WEEKLY UPDATES -->
+   <div id="v-weekly" class="view">
+    <div class="card">
+     <div class="card-hdr"><div><div class="card-title">Weekly update entry</div><div class="card-sub">Mark attendance for all active journeys</div></div><button class="btn btn-p btn-sm" onclick="saveAllWeeks()"><i class="ti ti-device-floppy" aria-hidden="true"></i>&nbsp;Save all</button></div>
+     <div id="weekly-list"></div>
+    </div>
+   </div>
+
+   <!-- AI INSIGHTS -->
+   <div id="v-ai" class="view">
+    <div class="sg g3">
+     <div class="sc" style="--a:var(--red)"><div class="sc-ic" style="background:var(--redl);color:var(--red)"><i class="ti ti-alert-circle" aria-hidden="true"></i></div><div class="sc-lbl">High risk</div><div class="sc-val" style="color:var(--red)" id="ai-high">0</div></div>
+     <div class="sc" style="--a:var(--amb)"><div class="sc-ic" style="background:var(--ambl);color:var(--amb)"><i class="ti ti-alert-triangle" aria-hidden="true"></i></div><div class="sc-lbl">Moderate risk</div><div class="sc-val" style="color:var(--amb)" id="ai-med">0</div></div>
+     <div class="sc" style="--a:var(--grn)"><div class="sc-ic" style="background:var(--grnl);color:var(--grn)"><i class="ti ti-shield-check" aria-hidden="true"></i></div><div class="sc-lbl">Highly retained</div><div class="sc-val" style="color:var(--grn)" id="ai-good">0</div></div>
+    </div>
+    <div class="card"><div class="card-hdr"><div class="card-title">AI risk alerts</div><span style="font-size:11px;color:var(--muted)">Computed from live attendance data</span></div><div id="ai-list"></div></div>
+    <div class="card"><div class="card-hdr"><div class="card-title">Growth forecast</div><div class="card-sub">Predicted retention — next 3 months</div></div><div style="position:relative;height:160px"><canvas id="ch-forecast" role="img" aria-label="Forecast chart Jul-Sep predicted 76,79,83 vs target 70">Forecast data</canvas></div></div>
+   </div>
+
+   <!-- SEMANTIC SEARCH -->
+   <div id="v-search" class="view">
+    <div class="ai-wrap">
+     <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px">
+      <i class="ti ti-sparkles" aria-hidden="true" style="color:var(--vio);font-size:17px"></i>
+      <span style="font-size:13px;font-weight:600;color:var(--txt)">Semantic Search</span>
+      <span style="font-size:10px;background:var(--viodim);color:#4C1D95;padding:2px 8px;border-radius:20px;font-weight:500">Super Admin only</span>
+     </div>
+     <div class="ai-row">
+      <i class="ti ti-search" aria-hidden="true" style="color:var(--dim);font-size:14px"></i>
+      <input type="text" id="srch-in" placeholder="Ask a natural language question about your ministry data..." onkeydown="if(event.key==='Enter')doSearch()">
+      <button class="btn btn-p btn-sm" onclick="doSearch()"><i class="ti ti-sparkles" aria-hidden="true"></i>&nbsp;Search</button>
+     </div>
+     <div style="font-size:11px;color:var(--muted);margin-bottom:8px">Try an example:</div>
+     <div class="chips">
+      <button class="chip" onclick="setSearch('First-timers who attended week 1 but missed week 2')">Week 1 ✓, week 2 ✗</button>
+      <button class="chip" onclick="setSearch('All high-risk members')">All high-risk members</button>
+      <button class="chip" onclick="setSearch('Members who completed Foundation School but never joined a cell')">Foundation done, no cell</button>
+      <button class="chip" onclick="setSearch('Churches with retention below 60%')">Retention below 60%</button>
+      <button class="chip" onclick="setSearch('Members active in week 3')">Active in week 3</button>
+     </div>
+     <div class="ai-res" id="srch-res">
+      <div class="ai-rh"><i class="ti ti-sparkles" aria-hidden="true"></i><span id="srch-q"></span></div>
+      <div id="srch-body"></div>
+     </div>
+    </div>
+   </div>
+
+   <!-- REPORTS -->
+   <div id="v-reports" class="view">
+    <div class="cg2">
+     <div class="card">
+      <div class="card-hdr"><div class="card-title">Generate reports</div></div>
+      <div id="report-rows"></div>
+     </div>
+     <div class="card">
+      <div class="card-hdr">
+       <div class="card-title">Notifications</div>
+       <button class="btn btn-g btn-sm" onclick="markAllRead()"><i class="ti ti-checks" aria-hidden="true"></i>&nbsp;Mark all read</button>
+      </div>
+      <div id="notif-list"></div>
+     </div>
+    </div>
+   </div>
+
+  </div>
+ </div>
+</div>
+
+<div class="modal-overlay" id="modal-overlay">
+ <div class="modal-box">
+  <div class="modal-hdr"><div class="modal-title" id="modal-title">Action</div><button class="close-btn" onclick="closeModal()" aria-label="Close"><i class="ti ti-x" aria-hidden="true"></i></button></div>
+  <div id="modal-body"></div>
+ </div>
+</div>
+
+<div class="toast" id="toast"><i class="ti ti-check" aria-hidden="true"></i><span id="toast-msg"></span></div>
+
+<script>
+var S = {
+ role:'super', selectedGroup:'A', charts:{},
+ members:[
+  {id:1,name:'Amara Obi',ini:'AO',col:'#4C1D95',church:'Grace Chapel',group:'A',score:85,week:3,weeks:[1,1,1,0,0,0],foundation:'Class 3',cell:'Alpha',wd:{1:{sun:true,wed:true,fs:true,ex:false},2:{sun:true,wed:true,fs:true,ex:true},3:{sun:true,wed:false,fs:false,ex:false}},testimonies:[],concerns:[]},
+  {id:2,name:'Emeka Okonkwo',ini:'EO',col:'#065F46',church:'Grace Chapel',group:'A',score:32,week:5,weeks:[1,1,0,0,0,0],foundation:'Not enrolled',cell:'None',wd:{1:{sun:true,wed:true,fs:false,ex:false},2:{sun:true,wed:false,fs:false,ex:false},3:{sun:false,wed:false,fs:false,ex:false},4:{sun:false,wed:false,fs:false,ex:false},5:{sun:false,wed:false,fs:false,ex:false}},testimonies:[],concerns:['Missed 3 services consecutively']},
+  {id:3,name:'Ngozi Garba',ini:'NG',col:'#5B3FC8',church:'Faith Tabernacle',group:'C',score:65,week:2,weeks:[1,0,0,0,0,0],foundation:'Class 1',cell:'Beta',wd:{1:{sun:true,wed:false,fs:true,ex:false},2:{sun:false,wed:false,fs:false,ex:false}},testimonies:[],concerns:[]},
+  {id:4,name:'Kemi Adeyemi',ini:'KA',col:'#065F46',church:'New Life Centre',group:'A',score:92,week:6,weeks:[1,1,1,1,1,1],foundation:'Completed',cell:'Alpha',wd:{1:{sun:true,wed:true,fs:true,ex:true},2:{sun:true,wed:true,fs:true,ex:true},3:{sun:true,wed:true,fs:true,ex:true},4:{sun:true,wed:true,fs:true,ex:true},5:{sun:true,wed:true,fs:true,ex:true},6:{sun:true,wed:true,fs:true,ex:true}},testimonies:['Healed of sickness in week 2'],concerns:[]}
+ ],
+ groups:[
+  {id:'A',name:'Group Alpha',churches:['Grace Chapel','New Life Centre','Cornerstone Church'],retention:81,firstTimers:231,risk:7},
+  {id:'B',name:'Group Beta',churches:['Covenant Assembly','Glory House','Redemption House'],retention:62,firstTimers:198,risk:12},
+  {id:'C',name:'Group Gamma',churches:['Faith Tabernacle','Bethel Assembly','Kingdom Hall'],retention:71,firstTimers:215,risk:8}
+ ],
+ churchData:{
+  'Grace Chapel':{cells:12,ret:82,ft:142,risk:4},'New Life Centre':{cells:11,ret:87,ft:98,risk:2},'Cornerstone Church':{cells:9,ret:74,ft:91,risk:3},
+  'Covenant Assembly':{cells:8,ret:67,ft:98,risk:7},'Glory House':{cells:6,ret:44,ft:67,risk:9},'Redemption House':{cells:7,ret:61,ft:88,risk:5},
+  'Faith Tabernacle':{cells:15,ret:91,ft:142,risk:1},'Bethel Assembly':{cells:9,ret:68,ft:88,risk:4},'Kingdom Hall':{cells:10,ret:71,ft:92,risk:3}
+ },
+ notifications:[
+  {id:1,col:'#DC2626',txt:'Emeka Okonkwo is now at high risk — 3 missed services',time:'10 min ago',read:false},
+  {id:2,col:'#D97706',txt:'24-hour follow-up overdue for 7 first-timers',time:'2 hours ago',read:false},
+  {id:3,col:'#5B3FC8',txt:'Week 3 update pending for 28 active journeys',time:'Yesterday',read:true},
+  {id:4,col:'#16A34A',txt:'Kemi Adeyemi completed 6-week journey',time:'2 days ago',read:true}
+ ]
+};
+
+var currentNav=null;
+
+function go(v,btn){
+ document.querySelectorAll('.view').forEach(function(e){e.classList.remove('on');});
+ var el=document.getElementById('v-'+v); if(el) el.classList.add('on');
+ if(currentNav) currentNav.classList.remove('on');
+ if(btn){btn.classList.add('on');currentNav=btn;}
+ else{var nb=document.getElementById('nv-'+v);if(nb){nb.classList.add('on');currentNav=nb;}}
+ var T={dash:['Global Dashboard','Super Admin · All Groups'],groups:['Groups & Churches','Manage org structure'],analytics:['Analytics','Performance insights'],register:['Register first-timer','New registration'],members:['Members','First-timer tracker'],journey:['6-Week Journey','Assimilation progress'],weekly:['Weekly Updates','Mark attendance'],ai:['AI Insights','Risk engine · All groups'],search:['Semantic Search','Natural language query'],reports:['Reports & Notifications','Export & alerts']};
+ var t=T[v]||['Dashboard',''];
+ document.getElementById('pg-title').textContent=t[0];
+ document.getElementById('breadc').textContent=t[1];
+ if(v==='dash') renderDash();
+ if(v==='members') applyFilters();
+ if(v==='groups') renderGroups();
+ if(v==='journey') renderJourneySelect();
+ if(v==='weekly') renderWeekly();
+ if(v==='ai') renderAI();
+ if(v==='reports') renderReports();
+ if(v==='analytics') renderHeatmap();
+ setTimeout(renderCharts,120);
+}
+
+function setRole(r,btn){
+ S.role=r;
+ document.querySelectorAll('.rpill').forEach(function(e){e.classList.remove('on');});
+ btn.classList.add('on');
+ var C={super:{ava:'SA',nm:'Super Admin',rl:'Full access',bg:'var(--vio)',lbl:'Groups & Churches'},group:{ava:'GA',nm:'Group Admin',rl:'Group Alpha only',bg:'var(--blu)',lbl:'Churches'},church:{ava:'CA',nm:'Church Admin',rl:'Grace Chapel · Group A',bg:'var(--grn)',lbl:'My Church'}};
+ var c=C[r];
+ var av=document.getElementById('sb-ava');
+ av.textContent=c.ava; av.style.background=c.bg;
+ document.getElementById('sb-nm').textContent=c.nm;
+ document.getElementById('sb-rl').textContent=c.rl;
+ document.getElementById('nv-grp-lbl').textContent=c.lbl;
+ go('dash',null);
+ var nd=document.getElementById('nv-dash');
+ nd.classList.add('on'); currentNav=nd;
+ showToast('Switched to '+c.nm+' view');
+}
+
+function togBtn(btn){
+ var g=btn.parentElement;
+ g.querySelectorAll('.ftog').forEach(function(b){b.classList.remove('on','off');});
+ btn.classList.add('on');
+}
+
+function renderDash(){
+ var all=S.members;
+ var high=all.filter(function(m){return m.score<50;}).length;
+ var med=all.filter(function(m){return m.score>=50&&m.score<75;}).length;
+ document.getElementById('d-risk').textContent=high+med;
+ document.getElementById('d-total').textContent=(1280+all.length).toLocaleString();
+ var rl=document.getElementById('dash-rank-list');
+ var churches=[
+  {nm:'Faith Tabernacle',grp:'Group C',ret:91},{nm:'New Life Centre',grp:'Group A',ret:87},{nm:'Grace Chapel',grp:'Group A',ret:82},{nm:'Covenant Assembly',grp:'Group B',ret:67},{nm:'Redemption House',grp:'Group B',ret:61}
+ ];
+ rl.innerHTML='';
+ churches.forEach(function(c,i){
+  var pc=c.ret>=75?'pv':c.ret>=60?'pa':'pr';
+  var bgProg=c.ret>=75?'var(--vio)':c.ret>=60?'var(--amb)':'var(--red)';
+  var top=i<3?'top':'';
+  rl.innerHTML+='<div class="rank-row"><div class="rk-n '+top+'">'+(i+1)+'</div><div style="flex:1"><div style="font-size:12px;font-weight:500">'+c.nm+'</div><div style="font-size:10px;color:var(--muted)">'+c.grp+'</div></div><span class="pill '+pc+'">'+c.ret+'%</span><div style="width:72px;margin-left:10px"><div class="prog-wrap"><div class="prog" style="width:'+c.ret+'%;background:'+bgProg+'"></div></div></div></div>';
+ });
+ var al=document.getElementById('dash-alert-list');
+ var high_members=S.members.filter(function(m){return m.score<50;});
+ al.innerHTML='';
+ if(!high_members.length){al.innerHTML='<div class="alert success"><i class="ti ti-shield-check al-ic" style="color:var(--grn)"></i><div class="al-txt">No high-risk members right now. All journeys are on track.</div></div>';return;}
+ high_members.slice(0,2).forEach(function(m){
+  al.innerHTML+='<div class="alert danger"><i class="ti ti-alert-circle al-ic" style="color:var(--red)"></i><div><div class="al-txt"><strong>'+m.name+'</strong> missed multiple services — score: '+m.score+'</div><div class="al-sub">'+m.church+' · Action required</div><div class="al-acts"><button class="al-btn" onclick="openModal(\'visit\','+m.id+')">Schedule visitation</button><button class="al-btn" onclick="openModal(\'cell\','+m.id+')">Assign cell leader</button></div></div></div>';
+ });
+}
+
+function renderGroups(){
+ var gl=document.getElementById('group-list');
+ gl.innerHTML='';
+ S.groups.forEach(function(g){
+  var pc=g.retention>=75?'pg':g.retention>=60?'pa':'pr';
+  var row=document.createElement('div');
+  row.style.cssText='display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid #F4F6FA;';
+  row.innerHTML='<div style="width:34px;height:34px;border-radius:9px;background:var(--viodim);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:var(--vio);flex-shrink:0">'+g.id+'</div>'
+   +'<div style="flex:1"><div style="font-size:12px;font-weight:500">'+g.name+'</div><div style="font-size:11px;color:var(--muted)">'+g.churches.length+' churches · '+g.firstTimers+' first-timers</div></div>'
+   +'<span class="pill '+pc+'">'+g.retention+'% retention</span>'
+   +'<span style="font-size:11px;color:'+(g.risk>9?'var(--red)':'var(--amb)')+'">'+g.risk+' at-risk</span>'
+   +'<button class="btn btn-g btn-sm" onclick="selectGroup(\''+g.id+'\')"><i class="ti ti-building-church" aria-hidden="true"></i>&nbsp;View churches</button>'
+   +'<button class="btn btn-danger btn-sm" onclick="deleteGroup(\''+g.id+'\')" title="Delete group"><i class="ti ti-trash" aria-hidden="true"></i></button>';
+  gl.appendChild(row);
+ });
+ selectGroup(S.selectedGroup);
+ document.getElementById('grp-count').textContent=S.groups.length;
+ var total=S.groups.reduce(function(a,g){return a+g.churches.length;},0);
+ document.getElementById('ch-count').textContent=total;
+}
+
+function deleteGroup(id){
+ openModal('confirm','Delete group?',function(){
+  S.groups=S.groups.filter(function(g){return g.id!==id;});
+  if(S.selectedGroup===id&&S.groups.length) S.selectedGroup=S.groups[0].id;
+  renderGroups(); showToast('Group deleted');
+ });
+}
+
+function selectGroup(id){
+ S.selectedGroup=id;
+ var g=S.groups.find(function(x){return x.id===id;});
+ if(!g) return;
+ document.getElementById('sel-grp-nm').textContent=g.name;
+ document.getElementById('sel-grp-sub').textContent=g.churches.length+' churches · '+g.firstTimers+' first-timers';
+ var cl=document.getElementById('church-list'); cl.innerHTML='';
+ g.churches.forEach(function(cname){
+  var cd=S.churchData[cname]||{cells:8,ret:0,ft:0,risk:0};
+  var rc=cd.ret>=75?'var(--grn)':cd.ret>=60?'var(--amb)':'var(--red)';
+  var offset=Math.round(84.8-(cd.ret/100)*84.8);
+  var d=document.createElement('div'); d.className='cc';
+  d.innerHTML='<div class="cc-nm">'+cname+'</div><div class="cc-mt">'+g.name+' · '+cd.cells+' cells</div>'
+   +'<svg width="86" height="52" viewBox="0 0 86 52" style="display:block;margin:4px auto 8px" aria-hidden="true">'
+   +'<path d="M43 48 L17 48 A26 26 0 0 1 69 48 Z" fill="none" stroke="#F0F2F7" stroke-width="15"/>'
+   +'<path d="M43 48 L17 48 A26 26 0 0 1 69 48 Z" fill="none" stroke="'+cd.ret>=75?'#16A34A':cd.ret>=60?'#D97706':'#DC2626'+'" stroke-width="15" stroke-dasharray="84.8" stroke-dashoffset="'+offset+'" stroke-linecap="round"/>'
+   +'<text x="43" y="36" text-anchor="middle" fill="'+(cd.ret>=75?'#16A34A':cd.ret>=60?'#D97706':'#DC2626')+'" font-size="13" font-weight="600">'+cd.ret+'%</text></svg>'
+   +'<div class="cc-stats"><div class="cs"><div class="cs-v">'+cd.ft+'</div><div class="cs-l">First-timers</div></div>'
+   +'<div class="cs"><div class="cs-v" style="color:'+(cd.ret>=75?'var(--grn)':cd.ret>=60?'var(--amb)':'var(--red)')+'">'+Math.round(cd.ft*(cd.ret/100))+'</div><div class="cs-l">Retained</div></div>'
+   +'<div class="cs"><div class="cs-v" style="color:'+(cd.risk>6?'var(--red)':'var(--amb)')+'">'+cd.risk+'</div><div class="cs-l">At-risk</div></div>'
+   +'<div class="cs"><div class="cs-v">'+cd.cells+'</div><div class="cs-l">Cells</div></div></div>'
+   +'<button class="btn btn-g btn-sm" style="width:100%;justify-content:center;margin-top:10px" onclick="editChurch(\''+cname+'\')"><i class="ti ti-edit" aria-hidden="true"></i>&nbsp;Edit church</button>';
+  cl.appendChild(d);
+ });
+}
+
+function editChurch(name){
+ var cd=S.churchData[name]||{cells:8,ret:0,ft:0,risk:0};
+ openModal('editchurch',name,null,cd);
+}
+
+function applyFilters(){
+ var g=document.getElementById('filter-grp').value;
+ var r=document.getElementById('filter-risk').value;
+ var s=(document.getElementById('member-search').value||'').toLowerCase();
+ var tbody=document.getElementById('member-tbody'); tbody.innerHTML='';
+ var ms=S.members.filter(function(m){
+  if(g&&m.group!==g) return false;
+  if(r==='high'&&m.score>=50) return false;
+  if(r==='med'&&(m.score<50||m.score>=75)) return false;
+  if(r==='good'&&m.score<75) return false;
+  if(s&&m.name.toLowerCase().indexOf(s)<0&&m.church.toLowerCase().indexOf(s)<0) return false;
+  return true;
+ });
+ if(!ms.length){tbody.innerHTML='<tr><td colspan="7" style="text-align:center;padding:22px;color:var(--muted)"><i class="ti ti-mood-empty" style="font-size:24px;display:block;margin-bottom:8px"></i>No members match this filter</td></tr>';return;}
+ ms.forEach(function(m){
+  var sc=m.score;
+  var scP=sc>=75?'<span class="pill pg">'+sc+'</span>':sc>=50?'<span class="pill pa">'+sc+'</span>':'<span class="pill pr">'+sc+'</span>';
+  var dots=m.weeks.map(function(w,i){var cls=i>=m.week?'wf':w?'wp':'wa';return '<div class="wd '+cls+'" title="Week '+(i+1)+': '+(i>=m.week?'Upcoming':w?'Present':'Absent')+'"></div>';}).join('');
+  var tr=document.createElement('tr');
+  tr.innerHTML='<td><div style="display:flex;align-items:center;gap:7px"><div class="ava" style="width:26px;height:26px;font-size:9px;background:'+m.col+';flex-shrink:0">'+m.ini+'</div><div><div style="font-size:12px;font-weight:500">'+m.name+'</div><div style="font-size:10px;color:var(--muted)">Wk '+m.week+' active</div></div></div></td>'
+   +'<td style="font-size:11px;color:var(--muted)">'+m.church+'<br><span style="font-size:10px;color:var(--dim)">Grp '+m.group+'</span></td>'
+   +'<td>'+scP+'</td><td style="font-size:12px">Wk '+m.week+'</td>'
+   +'<td><div class="wdots">'+dots+'</div></td>'
+   +'<td style="font-size:11px;color:'+(m.foundation==='Not enrolled'?'var(--red)':'var(--grn)')+'">'+m.foundation+'</td>'
+   +'<td style="display:flex;gap:4px"><button class="btn btn-g" style="padding:3px 7px;font-size:10px" onclick="jumpJourney('+m.id+')"><i class="ti ti-map-route" aria-hidden="true"></i></button><button class="btn btn-danger" style="padding:3px 7px;font-size:10px" onclick="openModal(\'deletemember\','+m.id+')"><i class="ti ti-trash" aria-hidden="true"></i></button></td>';
+  tbody.appendChild(tr);
+ });
+ document.getElementById('badge-members').textContent=ms.length;
+}
+
+function jumpJourney(id){
+ go('journey',document.getElementById('nv-journey'));
+ setTimeout(function(){var sel=document.getElementById('journey-sel');if(sel){sel.value=id;renderJourney();}},60);
+}
+
+function renderJourneySelect(){
+ var sel=document.getElementById('journey-sel');
+ var prev=sel.value;
+ sel.innerHTML='';
+ S.members.forEach(function(m){var o=document.createElement('option');o.value=m.id;o.textContent=m.name+' — '+m.church;sel.appendChild(o);});
+ if(prev) sel.value=prev;
+ renderJourney();
+}
+
+function renderJourney(){
+ var id=parseInt(document.getElementById('journey-sel').value);
+ var m=S.members.find(function(x){return x.id===id;})||S.members[0];
+ var sc=m.score;
+ var scC=sc>=75?'var(--grn)':sc>=50?'var(--amb)':'var(--red)';
+ var scT=sc>=75?'Highly retained':sc>=50?'Moderate risk':'High risk';
+ var WD=[{lbl:'Foundation',ex:'Prayer & Fasting'},{lbl:'Community',ex:'Cell Meeting'},{lbl:'Communion',ex:'Global Communion'},{lbl:'Publicity',ex:'HSLHS Publicity'},{lbl:'HSLHS',ex:'HSLHS Event'},{lbl:'Soul Winning',ex:'Soul Winning'}];
+ var card=document.getElementById('journey-card');
+ var h='<div class="card-hdr"><div style="display:flex;align-items:center;gap:10px"><div class="ava" style="width:36px;height:36px;background:'+m.col+'">'+m.ini+'</div><div><div class="card-title">'+m.name+' · 6-Week Journey</div><div class="card-sub">'+m.church+' · Score: <strong style="color:'+scC+'">'+sc+'</strong> · '+scT+'</div></div></div>'
+  +'<div style="display:flex;gap:6px"><button class="btn btn-g btn-sm" onclick="openModal(\'testimony\','+m.id+')"><i class="ti ti-writing" aria-hidden="true"></i></button><button class="btn btn-g btn-sm" onclick="openModal(\'concern\','+m.id+')"><i class="ti ti-message" aria-hidden="true"></i></button></div></div>';
+ if(m.testimonies&&m.testimonies.length){h+='<div style="background:var(--grnl);border-radius:7px;padding:8px 10px;margin-bottom:10px;font-size:11px;color:var(--grntxt)"><strong>Testimony:</strong> '+m.testimonies.join(', ')+'</div>';}
+ if(m.concerns&&m.concerns.length){h+='<div style="background:var(--ambl);border-radius:7px;padding:8px 10px;margin-bottom:10px;font-size:11px;color:var(--ambtxt)"><strong>Concern:</strong> '+m.concerns.join(', ')+'</div>';}
+ WD.forEach(function(wd,i){
+  var wn=i+1;
+  var d=m.wd[wn]||{};
+  var past=wn<m.week,active=wn===m.week,future=wn>m.week;
+  var cirCls=past?'jd':active?'ja':'jf';
+  h+='<div class="jrow"><div class="jnum"><div class="jcir '+cirCls+'">'+wn+'</div><div class="jlbl">W'+wn+'</div></div><div class="jcont">';
+  h+='<div class="jtit" style="color:'+(future?'var(--muted)':'var(--txt)')+'">Week '+wn+' — '+wd.lbl;
+  if(active) h+='<span class="badge-curr">Current</span>';
+  h+='</div><div class="jchecks">';
+  if(!future){
+   h+='<div class="jc '+(d.sun?'jcy':'jcn')+'"><i class="ti ti-'+(d.sun?'check':'x')+'" style="font-size:10px"></i>&nbsp;Sunday</div>';
+   h+='<div class="jc '+(d.wed?'jcy':'jcn')+'"><i class="ti ti-'+(d.wed?'check':'x')+'" style="font-size:10px"></i>&nbsp;Wednesday</div>';
+   h+='<div class="jc '+(d.fs?'jcy':'jcn')+'"><i class="ti ti-'+(d.fs?'check':'x')+'" style="font-size:10px"></i>&nbsp;Foundation</div>';
+   h+='<div class="jc '+(d.ex?'jcy':'jcn')+'"><i class="ti ti-'+(d.ex?'check':'x')+'" style="font-size:10px"></i>&nbsp;'+wd.ex+'</div>';
+  } else {
+   ['Sunday','Wednesday','Foundation',wd.ex].forEach(function(lbl){h+='<div class="jc jcp"><i class="ti ti-clock" style="font-size:10px"></i>&nbsp;'+lbl+'</div>';});
+  }
+  h+='</div></div></div>';
+ });
+ card.innerHTML=h;
+}
+
+function renderWeekly(){
+ var div=document.getElementById('weekly-list');
+ div.innerHTML='';
+ var exL=['Prayer & Fasting','Cell Meeting','Global Communion','HSLHS Publicity','HSLHS Event','Soul Winning'];
+ var wL=['Foundation','Community','Communion','Publicity','HSLHS','Soul Winning'];
+ var active=S.members.filter(function(m){return m.week<=6;});
+ if(!active.length){div.innerHTML='<div class="empty-state"><div class="empty-icon"><i class="ti ti-check" aria-hidden="true"></i></div><div>All journeys up to date</div></div>';return;}
+ active.forEach(function(m){
+  var wn=m.week;
+  var d=m.wd[wn]||{sun:false,wed:false,fs:false,ex:false};
+  var sc=m.score; var scC=sc>=75?'var(--grn)':sc>=50?'var(--amb)':'var(--red)';
+  var row=document.createElement('div'); row.className='week-upd';
+  row.innerHTML='<div class="week-upd-hdr"><div style="display:flex;align-items:center;gap:8px"><div class="ava" style="width:26px;height:26px;font-size:9px;background:'+m.col+'">'+m.ini+'</div><strong style="font-size:12px">'+m.name+'</strong><span style="font-size:11px;color:var(--muted)">· Wk '+wn+' — '+wL[wn-1]+' · '+m.church+'</span></div><span style="font-size:11px;font-weight:600;color:'+scC+'">Score: '+sc+'</span></div>'
+   +'<div class="week-checks">'
+   +'<label class="wchk"><input type="checkbox" '+(d.sun?'checked':'')+' onchange="updWk('+m.id+','+wn+',\'sun\',this.checked)"> Sunday</label>'
+   +'<label class="wchk"><input type="checkbox" '+(d.wed?'checked':'')+' onchange="updWk('+m.id+','+wn+',\'wed\',this.checked)"> Wednesday</label>'
+   +'<label class="wchk"><input type="checkbox" '+(d.fs?'checked':'')+' onchange="updWk('+m.id+','+wn+',\'fs\',this.checked)"> Foundation Class</label>'
+   +'<label class="wchk"><input type="checkbox" '+(d.ex?'checked':'')+' onchange="updWk('+m.id+','+wn+',\'ex\',this.checked)"> '+exL[wn-1]+'</label>'
+   +'</div>'
+   +'<div style="margin-top:10px;display:flex;gap:8px">'
+   +'<button class="btn btn-p btn-sm" onclick="saveWk('+m.id+','+wn+')"><i class="ti ti-device-floppy" aria-hidden="true"></i>&nbsp;Save week '+wn+'</button>'
+   +(wn<6?'<button class="btn btn-g btn-sm" onclick="advWk('+m.id+')"><i class="ti ti-arrow-right" aria-hidden="true"></i>&nbsp;Advance to week '+(wn+1)+'</button>':'<span class="pill pg">Journey complete</span>')
+   +'<button class="btn btn-g btn-sm" onclick="openModal(\'testimony\','+m.id+')"><i class="ti ti-writing" aria-hidden="true"></i>&nbsp;Add testimony</button>'
+   +'</div>';
+  div.appendChild(row);
+ });
+ document.getElementById('badge-weekly').textContent=active.length;
+}
+
+function updWk(mid,wn,field,val){
+ var m=S.members.find(function(x){return x.id===mid;});
+ if(!m) return;
+ if(!m.wd[wn]) m.wd[wn]={};
+ m.wd[wn][field]=val;
+ recalc(m);
+ renderWeekly();
+ updateBadges();
+}
+
+function recalc(m){
+ var pts=0,tot=0;
+ for(var w=1;w<=m.week;w++){
+  var d=m.wd[w]||{};
+  if(d.sun) pts+=2; tot+=2;
+  if(d.wed) pts+=2; tot+=2;
+  if(d.fs) pts+=2; tot+=2;
+  if(d.ex) pts+=1; tot+=1;
+ }
+ m.score=tot>0?Math.round((pts/tot)*100):0;
+}
+
+function saveWk(mid,wn){
+ var m=S.members.find(function(x){return x.id===mid;});
+ if(m){m.weeks[wn-1]=1;recalc(m);}
+ showToast('Week '+wn+' saved for '+m.name);
+ updateBadges();
+}
+
+function saveAllWeeks(){
+ S.members.forEach(function(m){m.weeks[m.week-1]=1;recalc(m);});
+ showToast('All weekly updates saved');
+ renderWeekly(); updateBadges();
+}
+
+function advWk(mid){
+ var m=S.members.find(function(x){return x.id===mid;});
+ if(m&&m.week<6){m.week++;if(!m.wd[m.week])m.wd[m.week]={};}
+ showToast(m.name+' advanced to week '+m.week);
+ renderWeekly(); updateBadges();
+}
+
+function updateBadges(){
+ var high=S.members.filter(function(m){return m.score<50;}).length;
+ var med=S.members.filter(function(m){return m.score>=50&&m.score<75;}).length;
+ document.getElementById('badge-ai').textContent=high+med;
+ document.getElementById('badge-members').textContent=S.members.length;
+ var unread=S.notifications.filter(function(n){return !n.read;}).length;
+ document.getElementById('notif-dot').style.display=unread?'block':'none';
+}
+
+function renderAI(){
+ var high=S.members.filter(function(m){return m.score<50;});
+ var med=S.members.filter(function(m){return m.score>=50&&m.score<75;});
+ var good=S.members.filter(function(m){return m.score>=75;});
+ document.getElementById('ai-high').textContent=high.length;
+ document.getElementById('ai-med').textContent=med.length;
+ document.getElementById('ai-good').textContent=good.length;
+ var list=document.getElementById('ai-list'); list.innerHTML='';
+ if(!high.length&&!med.length){list.innerHTML='<div class="alert success"><i class="ti ti-shield-check al-ic" style="color:var(--grn)"></i><div class="al-txt">No risk alerts — all members are on track.</div></div>';return;}
+ high.concat(med).forEach(function(m){
+  var isH=m.score<50;
+  var d=document.createElement('div'); d.className='alert'+(isH?' danger':'');
+  d.innerHTML='<i class="ti ti-alert-'+(isH?'circle':'triangle')+' al-ic" style="color:'+(isH?'var(--red)':'var(--amb)')+'" aria-hidden="true"></i>'
+   +'<div><div class="al-txt"><strong>'+m.name+'</strong> — Score: '+m.score+' · '+(isH?'High risk':'Moderate risk')+' · '+m.church+'</div>'
+   +'<div class="al-sub">Week '+m.week+' · Cell: '+m.cell+(m.concerns&&m.concerns.length?' · Concern logged':'')+'</div>'
+   +'<div class="al-acts"><button class="al-btn" onclick="openModal(\'visit\','+m.id+')"><i class="ti ti-home" aria-hidden="true" style="font-size:11px"></i>&nbsp;Schedule visitation</button><button class="al-btn" onclick="openModal(\'cell\','+m.id+')"><i class="ti ti-users" aria-hidden="true" style="font-size:11px"></i>&nbsp;Assign cell leader</button><button class="al-btn" onclick="jumpJourney('+m.id+')"><i class="ti ti-map-route" aria-hidden="true" style="font-size:11px"></i>&nbsp;View journey</button></div></div>';
+  list.appendChild(d);
+ });
+}
+
+function renderHeatmap(){
+ var hm=document.getElementById('heatmap');
+ if(!hm) return;
+ hm.innerHTML='';
+ var churches=Object.keys(S.churchData);
+ churches.forEach(function(cname){
+  var cd=S.churchData[cname];
+  var bgC=cd.ret>=75?'var(--grnl)':cd.ret>=60?'var(--ambl)':'var(--redl)';
+  var txC=cd.ret>=75?'var(--grntxt)':cd.ret>=60?'var(--ambtxt)':'var(--redtxt)';
+  hm.innerHTML+='<div class="hm-c" style="background:'+bgC+'"><div class="hm-v" style="color:'+txC+'">'+cd.ret+'%</div><div class="hm-l" style="color:'+txC+'">'+cname.split(' ')[0]+'</div></div>';
+ });
+}
+
+function renderReports(){
+ var reps=[{nm:'Weekly summary — all groups',sub:'Auto-generated'},{nm:'Monthly retention — June 2025',sub:'Monthly · All churches'},{nm:'AI risk distribution Q2',sub:'Quarterly'},{nm:'Annual overview 2024',sub:'Full ministry'}];
+ var rr=document.getElementById('report-rows'); rr.innerHTML='';
+ reps.forEach(function(r){
+  var d=document.createElement('div');
+  d.style.cssText='display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid #F4F6FA;';
+  d.innerHTML='<div><div style="font-size:12px;font-weight:500">'+r.nm+'</div><div style="font-size:11px;color:var(--muted)">'+r.sub+'</div></div>'
+   +'<div style="display:flex;gap:5px">'
+   +'<button class="btn btn-g btn-sm" onclick="showToast(\'Generating PDF...\')"><i class="ti ti-file-type-pdf" aria-hidden="true"></i>&nbsp;PDF</button>'
+   +'<button class="btn btn-g btn-sm" onclick="showToast(\'Generating Excel...\')"><i class="ti ti-file-spreadsheet" aria-hidden="true"></i>&nbsp;Excel</button>'
+   +'</div>';
+  rr.appendChild(d);
+ });
+ var nl=document.getElementById('notif-list'); nl.innerHTML='';
+ S.notifications.forEach(function(n){
+  var d=document.createElement('div'); d.className='noti-item';
+  d.innerHTML='<span class="ndot2" style="background:'+n.col+';opacity:'+(n.read?.4:1)+'"></span>'
+   +'<div style="opacity:'+(n.read?.6:1)+'"><div class="ntxt">'+n.txt+'</div><div class="ntime">'+n.time+'</div></div>'
+   +(n.read?'':'<button class="btn btn-g btn-sm" style="flex-shrink:0" onclick="markRead('+n.id+')">Mark read</button>');
+  nl.appendChild(d);
+ });
+}
+
+function markRead(id){
+ var n=S.notifications.find(function(x){return x.id===id;});
+ if(n) n.read=true;
+ renderReports(); updateBadges();
+}
+
+function markAllRead(){
+ S.notifications.forEach(function(n){n.read=true;});
+ renderReports(); updateBadges(); showToast('All notifications marked read');
+}
+
+function doRegister(){
+ var nm=document.getElementById('ft-name').value.trim();
+ if(!nm){document.getElementById('ft-name').style.borderColor='var(--red)';document.getElementById('ft-name').focus();return;}
+ var grp=document.getElementById('reg-group').value;
+ var ch=document.getElementById('reg-church').value;
+ var m={id:Date.now(),name:nm,ini:nm.split(' ').map(function(x){return x[0];}).slice(0,2).join('').toUpperCase(),col:'#5B3FC8',church:ch,group:grp,score:70,week:1,weeks:[0,0,0,0,0,0],foundation:'Class 1',cell:'Alpha',wd:{1:{sun:false,wed:false,fs:true,ex:false}},testimonies:[],concerns:[]};
+ S.members.unshift(m);
+ S.notifications.unshift({id:Date.now(),col:'var(--vio)',txt:nm+' registered at '+ch+' — journey started',time:'Just now',read:false});
+ document.getElementById('reg-success-name').textContent=nm+' registered!';
+ document.getElementById('reg-form').style.display='none';
+ document.getElementById('reg-success').style.display='block';
+ updateBadges();
+}
+
+function resetReg(){
+ document.getElementById('reg-form').style.display='grid';
+ document.getElementById('reg-success').style.display='none';
+ document.getElementById('ft-name').value='';
+ document.getElementById('ft-name').style.borderColor='';
+}
+
+function updateRegChurches(){
+ var g=document.getElementById('reg-group').value;
+ var grp=S.groups.find(function(x){return x.id===g;});
+ var sel=document.getElementById('reg-church'); sel.innerHTML='';
+ if(grp) grp.churches.forEach(function(c){var o=document.createElement('option');o.textContent=c;sel.appendChild(o);});
+}
+
+function setSearch(q){document.getElementById('srch-in').value=q;doSearch();}
+function doSearch(){
+ var q=document.getElementById('srch-in').value.trim(); if(!q) return;
+ document.getElementById('srch-q').textContent='"'+q+'"';
+ var ql=q.toLowerCase();
+ var res=S.members.filter(function(m){
+  if(ql.indexOf('week 1')>=0&&ql.indexOf('week 2')>=0) return m.weeks[0]&&!m.weeks[1];
+  if(ql.indexOf('high')>=0) return m.score<50;
+  if(ql.indexOf('foundation')>=0&&ql.indexOf('cell')>=0) return m.foundation==='Completed'&&m.cell==='None';
+  if(ql.indexOf('60')>=0||ql.indexOf('below')>=0) return m.score<60;
+  if(ql.indexOf('week 3')>=0) return m.week>=3;
+  return true;
+ });
+ var body=document.getElementById('srch-body');
+ body.innerHTML='<div style="font-size:12px;color:var(--txt);margin-bottom:10px;padding:8px;background:var(--viodim);border-radius:7px">Found <strong>'+res.length+' record'+(res.length!==1?'s':'')+'</strong> matching your query.</div>';
+ if(res.length){
+  var t='<table class="tbl"><thead><tr><th style="width:32%">Name</th><th style="width:24%">Church</th><th style="width:14%">Score</th><th>Foundation</th></tr></thead><tbody>';
+  res.forEach(function(m){var p=m.score>=75?'pg':m.score>=50?'pa':'pr';t+='<tr><td style="font-size:12px;font-weight:500">'+m.name+'</td><td style="font-size:11px;color:var(--muted)">'+m.church+'</td><td><span class="pill '+p+'">'+m.score+'</span></td><td style="font-size:11px;color:var(--muted)">'+m.foundation+'</td></tr>';});
+  t+='</tbody></table>';
+  body.innerHTML+=t;
+ }
+ document.getElementById('srch-res').style.display='block';
+}
+
+function openModal(type,data,cb,extra){
+ var ov=document.getElementById('modal-overlay');
+ var title=document.getElementById('modal-title');
+ var body=document.getElementById('modal-body');
+ var m=typeof data==='number'?S.members.find(function(x){return x.id===data;}):null;
+ if(type==='visit'){
+  title.textContent='Schedule visitation'+(m?' — '+m.name:'');
+  body.innerHTML='<div class="form-grid" style="grid-template-columns:1fr"><div class="fg"><label class="flbl">Assigned officer</label><select class="fsel"><option>Bro. Tunde Alao</option><option>Sis. Ngozi Eze</option><option>Bro. Chukwu Ike</option></select></div><div class="fg"><label class="flbl">Visit date</label><input class="fin" type="date"></div><div class="fg"><label class="flbl">Notes</label><textarea class="fin" rows="2" placeholder="Visitation notes..."></textarea></div><div style="display:flex;gap:8px;margin-top:10px"><button class="btn btn-p" onclick="closeModal();showToast(\'Visitation scheduled\')">Confirm</button><button class="btn btn-g" onclick="closeModal()">Cancel</button></div></div>';
+ } else if(type==='cell'){
+  title.textContent='Assign cell leader'+(m?' — '+m.name:'');
+  body.innerHTML='<div class="form-grid" style="grid-template-columns:1fr"><div class="fg"><label class="flbl">Assign to cell</label><select class="fsel"><option>Cell Alpha — Surulere</option><option>Cell Beta — Yaba</option><option>Cell Gamma — Ikeja</option></select></div><div class="fg"><label class="flbl">Cell leader</label><select class="fsel"><option>Deacon James Bello</option><option>Sis. Chioma Okafor</option></select></div><div style="display:flex;gap:8px;margin-top:10px"><button class="btn btn-p" onclick="closeModal();showToast(\''+(m?m.name:'Member')+' assigned to cell\')">Confirm</button><button class="btn btn-g" onclick="closeModal()">Cancel</button></div></div>';
+ } else if(type==='testimony'){
+  var mid=typeof data==='number'?data:(m?m.id:S.members[0].id);
+  title.textContent='Add testimony'+(m?' — '+m.name:'');
+  body.innerHTML='<div class="form-grid" style="grid-template-columns:1fr"><div class="fg"><label class="flbl">Testimony</label><textarea class="fin" rows="3" id="testi-txt" placeholder="What testimony does this member have?"></textarea></div><div style="display:flex;gap:8px;margin-top:10px"><button class="btn btn-p" onclick="addTestimony('+mid+')">Save testimony</button><button class="btn btn-g" onclick="closeModal()">Cancel</button></div></div>';
+ } else if(type==='concern'){
+  var mid=typeof data==='number'?data:(m?m.id:S.members[0].id);
+  title.textContent='Log concern'+(m?' — '+m.name:'');
+  body.innerHTML='<div class="form-grid" style="grid-template-columns:1fr"><div class="fg"><label class="flbl">Concern</label><textarea class="fin" rows="3" id="concern-txt" placeholder="Describe the concern..."></textarea></div><div style="display:flex;gap:8px;margin-top:10px"><button class="btn btn-p" onclick="addConcern('+mid+')">Save concern</button><button class="btn btn-g" onclick="closeModal()">Cancel</button></div></div>';
+ } else if(type==='addgroup'){
+  title.textContent='Add new group';
+  body.innerHTML='<div class="form-grid" style="grid-template-columns:1fr"><div class="fg"><label class="flbl">Group name</label><input class="fin" id="new-grp-nm" placeholder="e.g. Group Delta"></div><div style="display:flex;gap:8px;margin-top:10px"><button class="btn btn-p" onclick="addGroup()">Add group</button><button class="btn btn-g" onclick="closeModal()">Cancel</button></div></div>';
+ } else if(type==='addchurch'){
+  title.textContent='Add new church';
+  body.innerHTML='<div class="form-grid" style="grid-template-columns:1fr"><div class="fg"><label class="flbl">Church name</label><input class="fin" id="new-ch-nm" placeholder="e.g. Harvest Chapel"></div><div class="fg"><label class="flbl">Cells</label><input class="fin" type="number" id="new-ch-cells" value="8" min="1"></div><div style="display:flex;gap:8px;margin-top:10px"><button class="btn btn-p" onclick="addChurch()">Add church</button><button class="btn btn-g" onclick="closeModal()">Cancel</button></div></div>';
+ } else if(type==='editchurch'){
+  title.textContent='Edit church — '+data;
+  var cd=extra||{};
+  body.innerHTML='<div class="form-grid" style="grid-template-columns:1fr"><div class="fg"><label class="flbl">Retention rate (%)</label><input class="fin" type="number" id="edit-ret" value="'+cd.ret+'" min="0" max="100"></div><div class="fg"><label class="flbl">First-timers</label><input class="fin" type="number" id="edit-ft" value="'+cd.ft+'" min="0"></div><div class="fg"><label class="flbl">At-risk</label><input class="fin" type="number" id="edit-risk" value="'+cd.risk+'" min="0"></div><div class="fg"><label class="flbl">Cells</label><input class="fin" type="number" id="edit-cells" value="'+cd.cells+'" min="0"></div><div style="display:flex;gap:8px;margin-top:10px"><button class="btn btn-p" onclick="saveChurch(\''+data+'\')">Save changes</button><button class="btn btn-g" onclick="closeModal()">Cancel</button></div></div>';
+ } else if(type==='confirm'){
+  title.textContent='Confirm';
+  body.innerHTML='<div style="font-size:13px;color:var(--txt);margin-bottom:16px">'+data+'</div><div style="display:flex;gap:8px"><button class="btn btn-danger" onclick="closeModal();if(typeof pendingCb===\'function\')pendingCb()">Delete</button><button class="btn btn-g" onclick="closeModal()">Cancel</button></div>';
+  window.pendingCb=cb;
+ } else if(type==='deletemember'){
+  title.textContent='Remove member';
+  var mid=data;
+  body.innerHTML='<div style="font-size:13px;color:var(--txt);margin-bottom:16px">Remove this member from the tracker? This cannot be undone.</div><div style="display:flex;gap:8px"><button class="btn btn-danger" onclick="deleteMember('+mid+')">Remove</button><button class="btn btn-g" onclick="closeModal()">Cancel</button></div>';
+ }
+ ov.classList.add('show');
+}
+
+function deleteMember(id){
+ S.members=S.members.filter(function(m){return m.id!==id;});
+ closeModal(); applyFilters(); updateBadges(); showToast('Member removed');
+}
+
+function addTestimony(mid){
+ var m=S.members.find(function(x){return x.id===mid;});
+ var txt=(document.getElementById('testi-txt')||{}).value;
+ if(m&&txt&&txt.trim()){m.testimonies=m.testimonies||[];m.testimonies.push(txt.trim());}
+ closeModal(); showToast('Testimony saved'); renderJourney();
+}
+
+function addConcern(mid){
+ var m=S.members.find(function(x){return x.id===mid;});
+ var txt=(document.getElementById('concern-txt')||{}).value;
+ if(m&&txt&&txt.trim()){m.concerns=m.concerns||[];m.concerns.push(txt.trim());}
+ closeModal(); showToast('Concern logged'); renderJourney();
+}
+
+function closeModal(){document.getElementById('modal-overlay').classList.remove('show');}
+
+function addGroup(){
+ var nm=(document.getElementById('new-grp-nm')||{}).value;
+ if(!nm||!nm.trim()) return;
+ var id=String.fromCharCode(65+S.groups.length);
+ S.groups.push({id:id,name:nm.trim(),churches:[],retention:0,firstTimers:0,risk:0});
+ closeModal(); renderGroups(); showToast(nm+' group created');
+}
+
+function addChurch(){
+ var nm=(document.getElementById('new-ch-nm')||{}).value;
+ var cells=parseInt((document.getElementById('new-ch-cells')||{}).value)||8;
+ if(!nm||!nm.trim()) return;
+ S.churchData[nm.trim()]={cells:cells,ret:0,ft:0,risk:0};
+ var g=S.groups.find(function(x){return x.id===S.selectedGroup;});
+ if(g) g.churches.push(nm.trim());
+ closeModal(); renderGroups(); showToast(nm+' church added');
+}
+
+function saveChurch(name){
+ var ret=parseInt((document.getElementById('edit-ret')||{}).value)||0;
+ var ft=parseInt((document.getElementById('edit-ft')||{}).value)||0;
+ var risk=parseInt((document.getElementById('edit-risk')||{}).value)||0;
+ var cells=parseInt((document.getElementById('edit-cells')||{}).value)||8;
+ S.churchData[name]={ret:Math.min(100,Math.max(0,ret)),ft:ft,risk:risk,cells:cells};
+ closeModal(); selectGroup(S.selectedGroup); renderHeatmap(); showToast(name+' updated');
+}
+
+function setTab(btn,id){
+ btn.parentElement.querySelectorAll('.tab').forEach(function(t){t.classList.remove('on');});
+ btn.classList.add('on');
+ ['at-kpi','at-groups','at-trend'].forEach(function(t){var el=document.getElementById(t);if(el)el.style.display=t===id?'block':'none';});
+ if(id==='at-groups') renderHeatmap();
+ setTimeout(renderCharts,80);
+}
+
+var chartInst={};
+function mkChart(id,cfg){
+ if(chartInst[id]){chartInst[id].destroy();delete chartInst[id];}
+ var el=document.getElementById(id); if(!el) return;
+ chartInst[id]=new Chart(el,cfg);
+}
+
+function renderCharts(){
+ Chart.defaults.font.family='-apple-system,sans-serif';
+ Chart.defaults.font.size=11;
+ Chart.defaults.color='#8A94A6';
+ var grid={color:'rgba(0,0,0,0.05)'};
+ mkChart('ch-trend',{type:'line',data:{labels:['Jan','Feb','Mar','Apr','May','Jun'],datasets:[{data:[180,210,195,240,220,260],borderColor:'#5B3FC8',backgroundColor:'rgba(91,63,200,0.07)',borderWidth:2,fill:true,tension:.4,pointRadius:3,pointBackgroundColor:'#5B3FC8'},{data:[130,158,145,182,168,201],borderColor:'#16A34A',borderWidth:2,tension:.4,pointRadius:3,pointBackgroundColor:'#16A34A',borderDash:[5,3],fill:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{grid:grid},x:{grid:{display:false}}}}});
+ mkChart('ch-radar',{type:'radar',data:{labels:['Retention','Conversion','Baptism','Foundation','Cell','Soul Win.'],datasets:[{data:[73,68,41,59,52,30],borderColor:'#5B3FC8',backgroundColor:'rgba(91,63,200,0.1)',borderWidth:2,pointBackgroundColor:'#5B3FC8',pointRadius:3}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{r:{min:0,max:100,grid:{color:'rgba(0,0,0,0.07)'},ticks:{display:false},pointLabels:{font:{size:10},color:'#6B7585'}}}}});
+ mkChart('ch-grps',{type:'bar',data:{labels:['Group Alpha','Group Beta','Group Gamma'],datasets:[{data:[S.groups[0]?S.groups[0].retention:81,S.groups[1]?S.groups[1].retention:62,S.groups[2]?S.groups[2].retention:71],backgroundColor:['#16A34A','#DC2626','#D97706'],borderRadius:7,borderSkipped:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{min:0,max:100,grid:grid,ticks:{callback:function(v){return v+'%'}}},x:{grid:{display:false}}}}});
+ mkChart('ch-big-trend',{type:'line',data:{labels:['Jan','Feb','Mar','Apr','May','Jun'],datasets:[{label:'Registered',data:[180,210,195,240,220,260],borderColor:'#5B3FC8',backgroundColor:'rgba(91,63,200,0.07)',borderWidth:2,fill:true,tension:.4,pointRadius:3,pointBackgroundColor:'#5B3FC8'},{label:'Retained',data:[130,158,145,182,168,201],borderColor:'#16A34A',borderWidth:2,tension:.4,pointRadius:3,pointBackgroundColor:'#16A34A',borderDash:[5,3],fill:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{grid:grid},x:{grid:{display:false}}}}});
+ mkChart('ch-forecast',{type:'line',data:{labels:['Jul','Aug','Sep'],datasets:[{label:'Predicted',data:[76,79,83],borderColor:'#5B3FC8',borderWidth:2,borderDash:[6,3],pointRadius:5,pointBackgroundColor:'#5B3FC8',tension:.3},{label:'Target 70%',data:[70,70,70],borderColor:'#16A34A',borderWidth:1,borderDash:[2,4],pointRadius:0}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{min:60,max:100,grid:grid,ticks:{callback:function(v){return v+'%'}}},x:{grid:{display:false}}}}});
+}
+
+var toastTimer=null;
+function showToast(msg){
+ var t=document.getElementById('toast');
+ document.getElementById('toast-msg').textContent=msg;
+ t.classList.add('show');
+ if(toastTimer) clearTimeout(toastTimer);
+ toastTimer=setTimeout(function(){t.classList.remove('show');},2800);
+}
+
+setTimeout(function(){
+ renderDash();
+ renderGroups();
+ applyFilters();
+ renderReports();
+ renderHeatmap();
+ updateBadges();
+ renderCharts();
+},300);
+</script>
+</body>
+</html>
