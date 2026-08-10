@@ -20,7 +20,7 @@ class ChurchesSeeder extends Seeder
         $data = [
             'Lekki Group' => [
                 ['Christ Embassy Lekki', 'christ-embassy-lekki@visiondouble.app', 'CE001@Vd2025!'],
-                ['Zonal First Timers Department', 'zonal-first-timers@visiondouble.app', 'CE001@Vd2025!'],
+                ['Zonal First Timers Department', 'zonal-first-timers@visiondouble.app', 'CE002@Vd2025!'],
             ],
             'Lekki Phase 1 Sub Group' => [
                 ['Christ Embassy Admiralty', 'christ-embassy-admiralty@visiondouble.app', 'CE002@Vd2025!'],
@@ -239,24 +239,25 @@ class ChurchesSeeder extends Seeder
         ];
 
         foreach ($data as $groupName => $churches) {
-            $group = Group::firstOrCreate(['name' => $groupName]);
+    $group = Group::firstOrCreate(['name' => $groupName]);
 
-            foreach ($churches as [$churchName, $email, $password]) {
-                $church = Church::firstOrCreate(
-                    ['name' => $churchName, 'group_id' => $group->id],
-                    ['first_timers_count' => 0, 'retained_count' => 0, 'current_week' => 1, 'completion_rate' => 0]
-                );
+    foreach ($churches as [$churchName, $email, $password]) {
+        $church = Church::firstOrCreate(
+            ['name' => $churchName, 'group_id' => $group->id],
+            ['first_timers_count' => 0, 'retained_count' => 0, 'current_week' => 1, 'completion_rate' => 0]
+        );
 
-                User::firstOrCreate(
-                    ['email' => $email],
-                    [
-                        'name' => $churchName.' Admin',
-                        'password' => Hash::make($password),
-                        'role' => 'church',
-                        'church_id' => $church->id,
-                    ]
-                );
-            }
-        }
+        // Changed from firstOrCreate to updateOrCreate, and passed plain $password
+        User::updateOrCreate(
+            ['email' => $email],
+            [
+                'name' => $churchName.' Admin',
+                'password' => $password, // Raw string (User model 'hashed' cast handles the hashing)
+                'role' => 'church',
+                'church_id' => $church->id,
+            ]
+        );
+    }
+}
     }
 }

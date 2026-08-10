@@ -17,7 +17,9 @@
 <aside class="sidebar" id="sidebar">
     <div class="sidebar-logo">
         <div style="display:flex;align-items:center;gap:10px">
-            <span style="font-size:1.5rem">✝️</span>
+            <span style="font-size:1.5rem; display:inline-flex; align-items:center; justify-content:center; background:#ffffff; padding:6px; border-radius:50%; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+    <img src="/images/lz5.png" alt="logo" style="width: 40px; height: 40px; object-fit: contain;">
+</span>
             <div><h1>Vision Double</h1><span>Church Growth Platform</span></div>
         </div>
     </div>
@@ -34,7 +36,7 @@
             <a class="nav-item <?php echo e(str_starts_with($active,'groups') ? 'active' : ''); ?>" href="<?php echo e(route('groups.index')); ?>"><?php echo App\Support\Icons::render('folder'); ?> Groups</a>
             <a class="nav-item <?php echo e(str_starts_with($active,'churches') ? 'active' : ''); ?>" href="<?php echo e(route('churches.index')); ?>"><?php echo App\Support\Icons::render('home'); ?> Churches</a>
             <a class="nav-item <?php echo e(str_starts_with($active,'first-timers') ? 'active' : ''); ?>" href="<?php echo e(route('first-timers.index')); ?>"><?php echo App\Support\Icons::render('users'); ?> First Timers</a>
-            <a class="nav-item <?php echo e(str_starts_with($active,'six-week') ? 'active' : ''); ?>" href="<?php echo e(route('six-week.index')); ?>"><?php echo App\Support\Icons::render('calendar'); ?> 6-Week Tracking</a>
+            <a class="nav-item <?php echo e(str_starts_with($active,'six-week') ? 'active' : ''); ?>" href="<?php echo e(route('six-week.index')); ?>"><?php echo App\Support\Icons::render('calendar'); ?> Tracking Monitor</a>
             <a class="nav-item <?php echo e(str_starts_with($active,'officers') ? 'active' : ''); ?>" href="<?php echo e(route('officers.index')); ?>"><?php echo App\Support\Icons::render('target'); ?> Follow-Up Officers</a>
 
             <div class="nav-section">Analytics</div>
@@ -54,20 +56,21 @@
             <div class="nav-section">Ministry</div>
             <a class="nav-item <?php echo e(str_starts_with($active,'first-timers.index') ? 'active' : ''); ?>" href="<?php echo e(route('first-timers.index')); ?>"><?php echo App\Support\Icons::render('users'); ?> First Timers</a>
             <a class="nav-item <?php echo e(str_starts_with($active,'first-timers.create') ? 'active' : ''); ?>" href="<?php echo e(route('first-timers.create')); ?>"><?php echo App\Support\Icons::render('plus'); ?> Register First Timer</a>
-            <a class="nav-item <?php echo e(str_starts_with($active,'six-week') ? 'active' : ''); ?>" href="<?php echo e(route('six-week.index')); ?>"><?php echo App\Support\Icons::render('calendar'); ?> 6-Week Tracking</a>
+            <a class="nav-item <?php echo e(str_starts_with($active,'six-week') ? 'active' : ''); ?>" href="<?php echo e(route('six-week.index')); ?>"><?php echo App\Support\Icons::render('calendar'); ?> Monitor Tracking</a>
             <a class="nav-item <?php echo e(str_starts_with($active,'officers') ? 'active' : ''); ?>" href="<?php echo e(route('officers.index')); ?>"><?php echo App\Support\Icons::render('target'); ?> Follow-Up Officers</a>
 
             <div class="nav-section">Communication</div>
             <a class="nav-item <?php echo e(str_starts_with($active,'inbox') ? 'active' : ''); ?>" href="<?php echo e(route('inbox.index')); ?>"><?php echo App\Support\Icons::render('message'); ?> Messages</a>
 
             <div class="nav-section">Admin</div>
-            <a class="nav-item <?php echo e(str_starts_with($active,'kpi') ? 'active' : ''); ?>" href="<?php echo e(route('kpi.index')); ?>"><?php echo App\Support\Icons::render('target'); ?> KPI Dashboard</a>
+            <a class="nav-item <?php echo e(str_starts_with($active,'kpi') ? 'active' : ''); ?>" href="<?php echo e(route('kpi.report')); ?>"><?php echo App\Support\Icons::render('target'); ?> Submit KPI Data</a>
             <a class="nav-item <?php echo e(str_starts_with($active,'reports') ? 'active' : ''); ?>" href="<?php echo e(route('reports.index')); ?>"><?php echo App\Support\Icons::render('file'); ?> My Reports</a>
             <a class="nav-item <?php echo e(str_starts_with($active,'settings') ? 'active' : ''); ?>" href="<?php echo e(route('settings.index')); ?>"><?php echo App\Support\Icons::render('settings'); ?> Settings</a>
         <?php else: ?>
             
             <div class="nav-section">My Assignments</div>
             <a class="nav-item <?php echo e(str_starts_with($active,'follow-up') ? 'active' : ''); ?>" href="<?php echo e(route('follow-up.index')); ?>"><?php echo App\Support\Icons::render('users'); ?> My First Timers</a>
+            <a class="nav-item <?php echo e(str_starts_with($active,'six-week') ? 'active' : ''); ?>" href="<?php echo e(route('six-week.index')); ?>"><?php echo App\Support\Icons::render('calendar'); ?> 6-Week Tracking</a>
 
             <div class="nav-section">Admin</div>
             <a class="nav-item <?php echo e(str_starts_with($active,'reports') ? 'active' : ''); ?>" href="<?php echo e(route('reports.index')); ?>"><?php echo App\Support\Icons::render('file'); ?> My Reports</a>
