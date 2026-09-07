@@ -51,8 +51,8 @@ class ReportController extends Controller
         }
 
         if ($validated['type'] === 'retention_report') {
-            $query->where('assimilation_status', 'retained'); // adjust to your actual column
-        }
+    $query->where('week', '>=', 6);
+}
 
         $records  = $query->with(['officer', 'church'])->orderBy('service_date')->get();
         $filename = 'report-' . $validated['type'] . '-' . now()->format('Ymd_His');
