@@ -54,7 +54,7 @@ class ReportController extends Controller
             $query->where('assimilation_status', 'retained'); // adjust to your actual column
         }
 
-        $records  = $query->with(['followUpOfficer', 'church'])->orderBy('service_date')->get();
+        $records  = $query->with(['officer', 'church'])->orderBy('service_date')->get();
         $filename = 'report-' . $validated['type'] . '-' . now()->format('Ymd_His');
 
         return match ($validated['format']) {
@@ -77,9 +77,9 @@ class ReportController extends Controller
 
             foreach ($records as $r) {
                 fputcsv($handle, [
-                    $r->name ?? $r->full_name ?? '—',
+                    $r->name ?? '—',
                     optional($r->service_date)->format('Y-m-d'),
-                    optional($r->followUpOfficer)->name ?? '—',
+                    optional($r->officer)->name ?? '—',
                     $r->prayer_request ?? '—',
                     optional($r->church)->name ?? '—',
                 ]);

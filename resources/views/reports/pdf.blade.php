@@ -16,7 +16,7 @@
             <tr>
                 <td>{{ $r->name ?? $r->full_name ?? '—' }}</td>
                 <td>{{ optional($r->service_date)->format('Y-m-d') }}</td>
-                <td>{{ optional($r->followUpOfficer)->name ?? '—' }}</td>
+                <td>{{ optional($r->officer)->name ?? '—' }}</td>
                 <td>{{ optional($r->church)->name ?? '—' }}</td>
             </tr>
         @endforeach

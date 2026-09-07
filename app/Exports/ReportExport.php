@@ -18,9 +18,9 @@ class ReportExport implements FromCollection, WithHeadings
     public function collection()
     {
         return $this->records->map(fn ($r) => [
-            $r->name ?? $r->full_name ?? '—',
+            $r->name ?? '—',
             optional($r->service_date)->format('Y-m-d'),
-            optional($r->followUpOfficer)->name ?? '—',
+            optional($r->officer)->name ?? '—',
             $r->prayer_request ?? '—',
             optional($r->church)->name ?? '—',
         ]);
