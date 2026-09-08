@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Exports\ReportExport;
 use App\Models\Church;
 use App\Models\FirstTimer;
+use App\Models\WeeklyTracking;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -54,7 +55,10 @@ class ReportController extends Controller
     $query->where('week', '>=', 6);
 }
 
-        $records  = $query->with(['officer', 'church'])->orderBy('service_date')->get();
+        // 'visits' + 'weeklyTrackings' are needed so the exports below
+        // can include each person's full follow-up trail, not just
+        // their FirstTimer row.
+        $records  = $query->with(['officer', 'church', 'visits', 'weeklyTrackings'])->orderBy('service_date')->get();
         $filename = 'report-' . $validated['type'] . '-' . now()->format('Ymd_His');
 
         return match ($validated['format']) {
@@ -71,22 +75,127 @@ class ReportController extends Controller
             'Content-Disposition' => "attachment; filename=\"{$filename}.csv\"",
         ];
 
-        return response()->streamDownload(function () use ($records) {
+        $weekCols = $this->weeklyTrackingColumns();
+
+        return response()->streamDownload(function () use ($records, $weekCols) {
             $handle = fopen('php://output', 'w');
-            fputcsv($handle, ['Name', 'Service Date', 'Follow-Up Officer', 'Prayer Request', 'Church']);
+            fputcsv($handle, [
+                'Name', 'Service Date', 'Week', 'Church', 'Follow-Up Officer',
+                'Visit Done', 'Visit Date', 'Visit Notes', 'Score',
+                'Visit Count', 'Visit History',
+                ...array_column($weekCols, 'label'),
+                'Global Communion Service', 'Monthly Prayer and Fasting',
+                'Testimonies', 'Concerns', 'Prayer Request',
+            ]);
 
             foreach ($records as $r) {
+                $visits = $r->visits instanceof \Illuminate\Support\Collection
+                    ? $r->visits->sortBy('visited_at')
+                    : collect();
+
+                $visitHistory = $visits->map(function ($v) {
+                    $date    = optional($v->visited_at)->format('Y-m-d');
+                    $reached = $v->reached ? 'Reached' : 'Not reached';
+                    $notes   = $v->notes ? " — {$v->notes}" : '';
+                    return "[{$date}] {$v->method} ({$reached}){$notes}";
+                })->implode(' | ');
+
+                $trackings      = $r->weeklyTrackings ?? collect();
+                $trackingByWeek = $trackings->keyBy('week');
+
+                $weekValues = array_map(function ($col) use ($trackingByWeek) {
+                    $wt = $trackingByWeek->get($col['week']);
+                    if (!$wt) {
+                        return '—';
+                    }
+                    return $wt->{$col['field']} ? 'Yes' : 'No';
+                }, $weekCols);
+
+                $testimonies = $trackings->filter(fn ($wt) => $wt->testimony)
+                    ->map(fn ($wt) => "W{$wt->week}: {$wt->testimony}")
+                    ->implode(' | ');
+
+                $concerns = $trackings->filter(fn ($wt) => $wt->concern)
+                    ->map(fn ($wt) => "W{$wt->week}: {$wt->concern}")
+                    ->implode(' | ');
+
                 fputcsv($handle, [
                     $r->name ?? '—',
                     optional($r->service_date)->format('Y-m-d'),
-                    optional($r->officer)->name ?? '—',
-                    $r->prayer_request ?? '—',
+                    $r->week ?? '—',
                     optional($r->church)->name ?? '—',
+                    optional($r->officer)->name ?? '—',
+                    $r->visit_done ? 'Yes' : 'No',
+                    $r->visit_date ? optional($r->visit_date)->format('Y-m-d') : '—',
+                    $r->visit_notes ?? '—',
+                    $r->score ?? '—',
+                    $visits->count(),
+                    $visitHistory ?: '—',
+                    ...$weekValues,
+                    $this->attendedGlobalCommunion($trackings),
+                    $this->attendedMonthlyPrayerAndFasting($trackings),
+                    $testimonies ?: '—',
+                    $concerns ?: '—',
+                    $r->prayer_request ?? '—',
                 ]);
             }
 
             fclose($handle);
         }, "{$filename}.csv", $headers);
+    }
+
+    // Shared by CSV/Excel: one column per attendance checkbox, per
+    // week, EXCEPT Global Communion Service and Monthly Prayer and
+    // Fasting — those are monthly, not weekly, so they're each a
+    // single standalone column instead (see attendedGlobalCommunion()
+    // and attendedMonthlyPrayerAndFasting() below).
+    //
+    // Sunday, Wednesday, Cell Meeting, and Foundation School repeat
+    // every week since they're genuinely weekly. The "special
+    // activity" column for weeks 2–6 is labeled per
+    // WeeklyTracking::WEEK_EXTRA_LABELS since that activity differs
+    // by week (week 1's, "Monthly Prayer and Fasting", is pulled out
+    // as its own standalone column above instead).
+    public static function weeklyTrackingColumns(): array
+    {
+        $fixed = [
+            'sunday'       => 'Sunday Service',
+            'wednesday'    => 'Wednesday Service',
+            'cell_meeting' => 'Cell Meeting',
+            'foundation'   => 'Foundation School',
+        ];
+
+        $cols = [];
+        foreach (range(1, 6) as $week) {
+            foreach ($fixed as $field => $label) {
+                $cols[] = ['week' => $week, 'field' => $field, 'label' => "Week {$week} - {$label}"];
+            }
+
+            if ($week === 1) {
+                continue; // "Monthly Prayer and Fasting" — standalone column instead.
+            }
+
+            $extraLabel = WeeklyTracking::WEEK_EXTRA_LABELS[$week] ?? 'Special Activity';
+            $cols[] = ['week' => $week, 'field' => 'extra_value', 'label' => "Week {$week} - {$extraLabel}"];
+        }
+
+        return $cols;
+    }
+
+    // Global Communion happens monthly, not weekly — "Yes" if the
+    // person was marked present for it in any of their tracked weeks.
+    public static function attendedGlobalCommunion($trackings): string
+    {
+        return $trackings->contains(fn ($wt) => (bool) $wt->global_communion) ? 'Yes' : 'No';
+    }
+
+    // Also monthly — this is specifically week 1's "extra" activity
+    // (see WeeklyTracking::WEEK_EXTRA_LABELS[1]).
+    public static function attendedMonthlyPrayerAndFasting($trackings): string
+    {
+        $wt = $trackings->firstWhere('week', 1);
+
+        return ($wt && $wt->extra_value) ? 'Yes' : 'No';
     }
 
     private function downloadExcel($records, string $filename)
